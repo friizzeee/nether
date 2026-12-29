@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Nether sur Windows, le guide pas à pas</title>
+<meta name="description" content="Installer Nether sur Windows en sept étapes : Python 3.13, quatre commandes à copier, ce que tu dois voir à chaque fois et quoi faire si ça bloque.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Installer Nether sur Windows, en sept étapes">
+<meta name="theme-color" content="#243548">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a222a' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M22 30h20v34H22z'/%3E%3Cpath fill='%23ff9a29' d='M33 3c1 7 8 11 8 19a9 9 0 0 1-18 0c0-8 7-11 10-19Z'/%3E%3Cpath fill='%23ffedb3' d='M32 14c.5 4 4 6 4 10a4 5 0 0 1-8 0c0-4 3-6 4-10Z'/%3E%3C/svg%3E">
+<!-- site -->
+<link rel="preload" href="nether.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="texte.woff2" as="font" type="font/woff2" crossorigin>
+<!-- /site -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lecture.css">
+<script>document.documentElement.className = "js";</script>
+<!-- site -->
+<script>{ const d = document.documentElement; try { if (sessionStorage.ciel) { d.style.setProperty("--depart", sessionStorage.ciel); d.classList.add("arrive"); sessionStorage.removeItem("ciel"); } } catch {} addEventListener("pagereveal", e => e.viewTransition && d.classList.remove("arrive")); }</script>
+<!-- /site -->
+</head>
+<body class="aube">
+<a class="saut" href="#pret">Aller au contenu</a>
+<!-- site -->
+<header class="tete">
+  <nav class="menu" aria-label="Menu">
+    <a class="marque" href="index.html" aria-label="Nether, accueil">Nether</a>
+    <a class="page" href="sous-la-surface.html">Sa méthode</a>
+    <a class="page" href="gains-et-pertes.html">Gains et pertes</a>
+    <a class="page" href="live.html">Le live</a>
+    <a class="page" href="appli.html">L’appli</a>
+    <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span>
+    <a class="bougie petite" data-achat href="index.html#acheter">Acheter, <span data-prix>90&nbsp;$</span></a>
+    <button class="ouvre" type="button" popovertarget="pages">Menu</button>
+  </nav>
+</header>
+<!-- /site -->
+
+<main id="contenu">
+<section class="entree aube" data-encre="blanche">
+  <div class="large seuil-page">
+    <div class="pile"><h1>Du zip au premier&nbsp;trade</h1>
+      <p class="gros">Sept étapes sur Windows, quatre commandes à copier, une de plus en Passif. Ni compte, ni clé, ni argent&nbsp;: chaque bot démarre avec 10&nbsp;000&nbsp;$ fictifs, sur les vrais prix.</p></div>
+    <div class="montre-tout"><ol class="cascade" aria-label="Les sept étapes">
+        <li class="win" style="--i:0"><a class="win-tete" href="#python"><b>1</b> Installe Python</a></li>
+        <li class="win" style="--i:1"><a class="win-tete" href="#dossier"><b>2</b> Décompresse le zip</a></li>
+        <li class="win" style="--i:2"><a class="win-tete" href="#fenetre"><b>3</b> Ouvre PowerShell</a></li>
+        <li class="win nuitee" style="--i:3"><a class="win-tete" href="#preparer"><b>4</b> Prépare le bot</a></li>
+        <li class="win" style="--i:4"><a class="win-tete" href="#profil"><b>5</b> Choisis ton profil</a></li>
+        <li class="win nuitee" style="--i:5"><a class="win-tete" href="#lancer"><b>6</b> Lance les bots</a></li>
+        <li class="win" style="--i:6"><a class="win-tete" href="#appli"><b>7</b> Regarde-les trader</a><div class="ecran" role="img" aria-label="L’appli de Nether, dans le navigateur."></div></li>
+      </ol><p class="pancarte"><b>Un quart d’heure</b>et surtout de l’attente</p></div>
+  </div>
+</section>
+
+<div class="livre guide">
+<nav class="sommaire" id="sommaire" aria-label="Sommaire">
+  <span class="cire" aria-hidden="true"><i class="cierge"></i></span>
+  <ol id="liste">
+    <li><a href="#pret">Avant de commencer</a></li>
+    <li><a href="#python">1. Python</a></li>
+    <li><a href="#dossier">2. Le zip</a></li>
+    <li><a href="#fenetre">3. PowerShell</a></li>
+    <li><a href="#preparer">4. Préparer le bot</a></li>
+    <li><a href="#profil">5. Ton profil</a></li>
+    <li><a href="#lancer">6. Lancer les bots</a></li>
+    <li><a href="#appli">7. L’appli</a></li>
+    <li><a href="#quotidien">Au quotidien</a></li>
+    <li><a href="#blocages">Si ça bloque</a></li>
+    <li><a href="#nouvelle">Mises à jour</a></li>
+    <li><a href="#banc">Changer un réglage</a></li>
+    <li><a href="#reel">Ton argent</a></li>
+    <li><a href="#enlever">Désinstaller</a></li>
+  </ol>
+</nav>
+
+<div class="chapitres">
+<section id="pret" class="chapitre clair" data-encre="noire">
+  <h2>Avant de commencer</h2>
+  <dl class="besoins">
+    <div><dt>Windows 10 ou 11</dt><dd>Sur un PC Intel ou AMD. Ce guide a été suivi sur Windows&nbsp;11.</dd></div>
+    <div><dt>500&nbsp;Mo libres</dt><dd>Sur le disque, et une connexion Internet.</dd></div>
+    <div><dt>Un PC qui reste allumé</dt><dd>Le bot ne travaille que quand il tourne.</dd></div>
+    <div><dt>Un quart d’heure</dt><dd>Environ, dont une bonne partie à attendre.</dd></div>
+  </dl>
+</section>
+
+<section id="python" class="chapitre clair etape" data-encre="noire">
+  <h2><b>1</b> Installe Python&nbsp;3.13</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Télécharge <a href="https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe">l’installateur de Python 3.13</a> sur le site officiel (30&nbsp;Mo). Ouvre-le et clique sur «&nbsp;Install Now&nbsp;», sans rien changer aux cases.</p>
+      <p>Prends la 3.13 même si tu as déjà une version plus récente&nbsp;: c’est avec elle que le bot a été testé. Les deux cohabitent sans problème.</p>
+    </div>
+    <div class="win joue-moi" role="img" aria-label="La fenêtre de l’installateur de Python. Le premier choix, Install Now, est celui sur lequel cliquer."><p class="win-tete">Python 3.13.17 (64-bit) Setup</p>
+      <div class="dessin installeur">
+        <p class="grand">Install Python 3.13.17 (64-bit)</p>
+        <p>Select Install Now to install Python with default settings, or choose Customize to enable or disable features.</p>
+        <p class="ligne cible"><b>Install Now</b>Includes IDLE, pip and documentation<i class="pointeur"></i></p>
+        <p class="ligne"><b>Customize installation</b>Choose location and features</p>
+        <p class="case coche">Use admin privileges when installing py.exe</p>
+        <p class="case">Add python.exe to PATH</p>
+      </div></div>
+  </div>
+</section>
+
+<section id="dossier" class="chapitre clair etape" data-encre="noire">
+  <h2><b>2</b> Décompresse le zip dans C:\</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Fais un clic droit sur <b>nether.zip</b>, puis «&nbsp;Extraire tout…&nbsp;». Remplace le chemin proposé par <code>C:\</code> et clique sur «&nbsp;Extraire&nbsp;». Le bot se trouve maintenant dans <code class="colle">C:\nether</code>.</p>
+      <p>Évite le Bureau et Documents si OneDrive les synchronise&nbsp;: il essaierait d’envoyer en ligne des fichiers que le bot réécrit sans arrêt.</p>
+    </div>
+    <div class="win joue-moi" role="img" aria-label="La fenêtre d’extraction de Windows. Le dossier proposé est remplacé par C:\, puis le bouton Extraire."><p class="win-tete">Extraire les dossiers compressés</p>
+      <div class="dessin extraire">
+        <p class="grand">Sélectionner une destination et extraire les fichiers</p>
+        <p>Les fichiers seront extraits dans ce dossier&nbsp;:</p>
+        <p class="rang"><span class="champ-win"><span class="avant">C:\Users\toi\Downloads\nether</span><span class="tape" style="--lettres:3;--dure:.45s;--quand:1.5s">C:\</span><i class="caret"></i></span> <span class="faux-bouton">Parcourir…</span></p>
+        <p class="case coche">Afficher les dossiers extraits une fois l’opération terminée</p>
+        <p class="pousse"><span class="faux-bouton plein">Extraire</span> <span class="faux-bouton">Annuler</span></p>
+      </div></div>
+  </div>
+</section>
+
+<section id="fenetre" class="chapitre clair etape" data-encre="noire">
+  <h2><b>3</b> Ouvre PowerShell dans ce dossier</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Ouvre <code class="colle">C:\nether</code>. Clique dans la barre d’adresse de l’Explorateur, tape <code>powershell</code> et appuie sur Entrée.</p>
+      <p>Une fenêtre noire ou bleue s’ouvre. Sa dernière ligne doit être&nbsp;: <code class="colle">PS C:\nether&gt;</code></p>
+    </div>
+    <div class="win joue-moi dessus-win" role="img" aria-label="L’Explorateur ouvert sur le dossier nether. On tape powershell dans la barre d’adresse, et une fenêtre PowerShell s’ouvre avec la ligne PS C:\nether&gt;."><p class="win-tete">nether</p>
+      <p class="win-adresse"><span class="tape" style="--lettres:10;--dure:.9s;--quand:.6s">powershell</span><i class="caret"></i></p>
+      <ul class="dossiers"><li class="plein">bot</li><li>config.toml</li><li class="plein">docs</li><li>INSTALLATION.html</li><li class="plein">research</li><li>README.md</li><li class="plein">tests</li><li>requirements.txt</li></ul>
+      <div class="win nuitee surgit" style="--quand:1.9s"><p class="win-tete">Windows PowerShell</p><p class="console"><span>PS C:\nether&gt; <i class="caret"></i></span></p></div></div>
+  </div>
+</section>
+
+<section id="preparer" class="chapitre clair etape" data-encre="noire">
+  <h2><b>4</b> Prépare le bot</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Copie la première commande, colle-la dans la fenêtre avec un clic droit et appuie sur Entrée. Elle crée un Python réservé au bot.</p>
+      <p>Quand <code class="colle">PS C:\nether&gt;</code> est revenu, fais pareil avec la deuxième. Elle télécharge les bibliothèques du bot.</p>
+      <p>C’est bon si tu vois une ligne qui commence par <code>Successfully installed</code>. Le message <code>[notice] A new release of pip is available</code> ne demande rien.</p>
+    </div>
+    <div class="win nuitee joue-moi"><p class="win-tete">Windows PowerShell</p>
+      <div class="console">
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>py <span class="colle">-V:3.13</span> <span class="colle">-m venv</span> .venv</span></code></div>
+        <p class="dit">Une dizaine de secondes, sans rien afficher.</p>
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>.\.venv\Scripts\python <span class="colle">-m pip</span> install <span class="colle">-r requirements.txt</span></span></code></div>
+        <p class="dit">Une à deux minutes. Des lignes défilent, puis&nbsp;:</p>
+        <p class="repond vient" style="--quand:.9s"><b>Successfully installed</b> … ccxt-4.5.98 … numpy-2.5.5 pandas-3.1.2 … pytest-9.2.0 … tzdata-2026.6 …</p>
+      </div></div>
+  </div>
+</section>
+
+<section id="profil" class="chapitre clair etape" data-encre="noire">
+  <h2><b>5</b> Choisis ton profil</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Le bot est livré en Standard. Si c’est ton choix, passe à l’étape suivante. Le Passif fait les mêmes trades avec deux fois moins de mise, et s’arrête à −10&nbsp;% au lieu de −15&nbsp;%.</p>
+      <p>Pour le Passif, ouvre le fichier de réglages avec la commande. Remplace la ligne <code class="colle">profil = "standard"</code> par <code class="colle">profil = "passif"</code>, enregistre avec <code>Ctrl+S</code> et ferme.</p>
+      <p>Le réglage vaut pour les trois bots. C’est leur programme qui applique les limites du profil&nbsp;: dans ce fichier, tu peux les resserrer, il refuse que tu les élargisses.</p>
+    </div>
+    <div class="pile">
+      <div class="win nuitee"><p class="win-tete">Windows PowerShell</p>
+      <div class="console">
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>notepad config.toml</span></code></div>
+      </div></div>
+      <div class="win joue-moi" role="img" aria-label="Le fichier config.toml ouvert dans le Bloc-notes. La ligne profil = standard devient profil = passif."><p class="win-tete">config.toml, Bloc-notes</p>
+        <p class="menu-win"><span>Fichier</span><span>Modifier</span><span>Affichage</span></p>
+        <p class="bloc-notes"><i>#   "standard" : la version de base.
+#   "passif"   : les mêmes trades, deux fois plus petits.</i><span class="visee">profil = <span class="avant">"standard"</span><span class="tape" style="--lettres:8;--dure:.7s;--quand:1.5s">"passif"</span><i class="caret"></i></span>paper_capital = 10000</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lancer" class="chapitre clair etape" data-encre="noire">
+  <h2><b>6</b> Lance les trois bots</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Garde les trois&nbsp;: dans ses tests, le même capital réparti sur les trois plateformes a moins baissé que placé sur une seule.</p>
+      <p>Chaque bot affiche son profil et «&nbsp;démarrage&nbsp;», puis plus rien pendant 3 à 4&nbsp;minutes&nbsp;: il charge quatre semaines de prix. Hyperliquid est plus lent, compte 9&nbsp;minutes.</p>
+      <p>Les heures sont en UTC&nbsp;: une de moins qu’à Paris en hiver, deux de moins en été. Le samedi et le dimanche, il n’ouvre rien, c’est normal.</p>
+      <p>Laisse cette fenêtre ouverte, c’est elle qui fait tourner les bots. Le PC ne se mettra pas en veille tout seul, mais un portable refermé s’endort quand même.</p>
+    </div>
+    <div class="win nuitee joue-moi"><p class="win-tete">Windows PowerShell</p>
+      <div class="console">
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>.\.venv\Scripts\python <span class="colle">-m bot</span> run all</span></code></div>
+        <p class="dit">Trois à quatre minutes de silence, puis tes premiers trades&nbsp;:</p>
+        <p class="repond vient" style="--quand:.8s">2026-12-21 12:13:26,902 UTC | INFO | <b>ADA/USDT:USDT&nbsp;: vente à découvert</b>, 1390 à 0.1267, stop 0.158126, objectif 0.048135</p>
+        <p class="repond vient" style="--quand:1.5s">2026-12-21 12:13:29,892 UTC | INFO | <b>ENA/USDT:USDT&nbsp;: achat</b>, 690 à 0.12206, stop 0.0585055, objectif 0.280946</p>
+        <p class="repond vient" style="--quand:2.4s">2026-12-21 12:13:43,851 UTC | INFO | <b>décision du 21/12 12:00 UTC</b>&nbsp;: contrats suivis 60, sorties 0, entrées 28 sur 28, positions 28</p>
+      </div></div>
+  </div>
+</section>
+
+<section id="appli" class="chapitre clair etape" data-encre="noire">
+  <h2><b>7</b> Ouvre l’appli</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Ouvre une deuxième fenêtre PowerShell dans le même dossier, comme à l’étape&nbsp;3, et colle cette commande.</p>
+      <p>L’appli s’ouvre dans ton navigateur&nbsp;: chaque position, son graphique, son stop, et pourquoi il l’a prise. Les prix bougent en direct tant que les bots tournent et que cette deuxième fenêtre reste ouverte.</p>
+      <p>Tu peux la fermer, les bots continuent. Si tu les arrêtes, elle s’éteint avec eux et te donne la ligne à taper pour les relancer. Elle ne passe aucun ordre, et elle ne marche que sur ce PC.</p>
+    </div>
+    <div class="pile">
+      <div class="win nuitee"><p class="win-tete">Windows PowerShell</p>
+      <div class="console">
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>.\.venv\Scripts\python <span class="colle">-m bot</span> app</span></code></div>
+      </div></div>
+      <div class="win joue-moi"><p class="win-tete">Nether</p><div class="ecran" role="img" aria-label="L’appli : la liste de ses positions, le graphique de PUMP avec son prix d’achat, son gain, et pourquoi il l’a prise."></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="quotidien" class="chapitre clair" data-encre="noire">
+  <h2>Au quotidien</h2>
+  <div class="table mots"><table>
+    <thead><tr><th scope="col">Tu veux</th><th scope="col">Tu fais</th></tr></thead>
+    <tbody>
+      <tr><td>Savoir où en sont les bots</td><td><code>.\.venv\Scripts\python <span class="colle">-m bot</span> status</code></td></tr>
+      <tr><td>Rouvrir l’appli</td><td><code>.\.venv\Scripts\python <span class="colle">-m bot</span> app</code>, même des semaines plus tard. Elle garde tout ce qu’il a fait depuis le premier jour.</td></tr>
+      <tr><td>Être prévenu de ce qu’ils font</td><td>Dans l’appli, le bouton «&nbsp;Me prévenir&nbsp;». Windows t’affiche chaque décision, tant que la page reste ouverte.</td></tr>
+      <tr><td>Éteindre le PC</td><td><code>Ctrl+C</code> dans la fenêtre des bots. Leurs positions restent ouvertes.</td></tr>
+      <tr><td>Relancer après une coupure</td><td>Refais les étapes 3 et 6. Chaque bot retrouve son état et rattrape les stops touchés <span class="colle">entre-temps</span>.</td></tr>
+      <tr><td>Qu’ils se relancent tout seuls avec Windows</td><td><code>.\.venv\Scripts\python <span class="colle">-m bot</span> autostart all</code>, une seule fois. À chaque ouverture de ta session, une fenêtre les relance. Pour revenir en arrière&nbsp;: <code>.\.venv\Scripts\python <span class="colle">-m bot</span> autostart off</code>.</td></tr>
+      <tr><td>Ne plus rien ouvrir, sans fermer le reste</td><td><code>.\.venv\Scripts\python <span class="colle">-m bot</span> pause</code>, puis <code>.\.venv\Scripts\python <span class="colle">-m bot</span> resume</code> pour reprendre.</td></tr>
+      <tr><td>Tout solder et arrêter</td><td><code>.\.venv\Scripts\python <span class="colle">-m bot</span> stop</code>. Compte une à deux minutes, jusqu’à lire «&nbsp;arrêté, aucune position&nbsp;» pour chacun. Pour repartir, <code>.\.venv\Scripts\python <span class="colle">-m bot</span> resume</code>, puis l’étape 6.</td></tr>
+      <tr><td>Changer de profil</td><td><code>Ctrl+C</code> dans la fenêtre des bots, puis les étapes 5 et 6. Les limites de perte changent tout de suite. Les positions ouvertes gardent leur taille et leurs stops, seules les suivantes changent&nbsp;: compte deux à quatre semaines avant que presque tout soit au nouveau profil.</td></tr>
+      <tr><td>Tout solder sans taper de commande</td><td>Crée un fichier vide nommé <code>STOP</code> dans <code class="colle">C:\nether\state</code>. Supprime-le avant de faire <code>resume</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="blocages" class="chapitre clair" data-encre="noire">
+  <h2>Si ça bloque</h2>
+  <p>Cherche le message affiché dans la fenêtre.</p>
+  <div class="table mots"><table>
+    <thead><tr><th scope="col">Message</th><th scope="col">Quoi faire</th></tr></thead>
+    <tbody>
+      <tr><td>Le terme «&nbsp;py&nbsp;» n’est pas reconnu</td><td>Python n’est pas installé, ou la fenêtre était ouverte avant. Refais l’étape 1, ferme PowerShell et rouvre-le.</td></tr>
+      <tr><td>No suitable Python runtime found</td><td>Tu as un autre Python, mais pas la 3.13. Refais l’étape 1.</td></tr>
+      <tr><td>Le terme «&nbsp;.\.venv\<wbr>Scripts\<wbr>python&nbsp;» n’est pas reconnu</td><td>La fenêtre n’est pas dans <code class="colle">C:\nether</code>, ou l’étape 4 n’est pas faite.</td></tr>
+      <tr><td>Could not open requirements file</td><td>La fenêtre n’est pas dans <code class="colle">C:\nether</code>. Refais l’étape 3.</td></tr>
+      <tr><td>binance-paper est déjà lancé</td><td>Il tourne dans une autre fenêtre. Si tu ne la trouves pas, redémarre le PC.</td></tr>
+      <tr><td>binance-paper est à l’arrêt</td><td>Un arrêt a été demandé, ou la limite de −15&nbsp;% (−10&nbsp;% en Passif) a joué. Regarde avec <code>status</code>, puis fais <code>resume</code>.</td></tr>
+      <tr><td>profil «&nbsp;…&nbsp;» inconnu, ou réglage inconnu</td><td>Une faute de frappe dans <code>config.toml</code>. Écris <code>"passif"</code> ou <code>"standard"</code>, avec les guillemets.</td></tr>
+      <tr><td>binance-paper ne démarre pas&nbsp;: le capital a baissé de…</td><td>Tu passes en Passif alors que ta baisse dépasse déjà sa limite de 10&nbsp;%. Le bot ne vend rien sans ton accord&nbsp;: remets <code>"standard"</code>, ou solde <span class="colle">toi-même</span> avec les commandes du message.</td></tr>
+      <tr><td>Supprime d’abord le fichier d’arrêt d’urgence</td><td>Efface le fichier <code>STOP</code> du dossier <code>state</code>, puis refais <code>resume</code>.</td></tr>
+      <tr><td>horloge du PC décalée</td><td>Dans les paramètres de Windows, «&nbsp;Heure et langue&nbsp;», puis «&nbsp;Date et heure&nbsp;», clique sur «&nbsp;Synchroniser maintenant&nbsp;».</td></tr>
+      <tr><td>okx&nbsp;: tombé, pas relancé</td><td>Les deux autres continuent. Regarde ta connexion, puis relance-le seul&nbsp;: <code>.\.venv\Scripts\python <span class="colle">-m bot</span> run okx</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="nouvelle" class="chapitre clair" data-encre="noire">
+  <h2>Mettre le bot à jour</h2>
+  <p>Tes positions et ton historique ne risquent rien&nbsp;: ils sont dans le dossier <code>state</code>, que le zip ne contient pas.</p>
+  <ol class="liste">
+    <li>Fais <code>Ctrl+C</code> dans la fenêtre des bots.</li>
+    <li>Refais l’étape 2 avec le nouveau zip, et accepte de remplacer les fichiers.</li>
+    <li><b>Tu es en Passif&nbsp;? Refais l’étape 5.</b> Le nouveau zip a remis le bot en Standard, donc avec deux fois plus de mise.</li>
+    <li>Refais la deuxième commande de l’étape 4, puis l’étape 6.</li>
+  </ol>
+</section>
+
+<section id="banc" class="chapitre clair" data-encre="noire">
+  <h2>Changer un réglage et comparer</h2>
+  <div class="manip">
+    <div class="pile">
+      <p>Le banc d’essai rejoue la stratégie heure par heure sur les prix passés de Binance. Il lui faut l’historique, qui n’est pas dans le zip&nbsp;: 750&nbsp;Mo à télécharger et 2,6&nbsp;Go sur ton disque. Prévois environ une demi-heure, une seule fois.</p>
+      <p>Lance ensuite le test final, de janvier 2025 à novembre 2026. Il dure moins d’une minute et utilise 2&nbsp;Go de mémoire. La ligne «&nbsp;retenue&nbsp;» doit afficher un total de +19.5&nbsp;%, comme sur le site.</p>
+      <p>Ouvre alors <code>research\validate.py</code> avec le Bloc-notes, cherche la ligne qui commence par <code>CHOSEN</code> et remplace <code>size=60</code>, le nombre de cryptos suivies, par <code>size=40</code>. Relance la commande&nbsp;: le total passe à +11.3&nbsp;%.</p>
+      <p>Tu viens de tester une idée. Un meilleur chiffre sur le passé ne prouve rien pour la suite&nbsp;: 145&nbsp;variantes ont déjà été essayées sur ces prix. Ces réglages ne changent que le banc d’essai, ceux du bot sont dans <code>bot\strategy.py</code>.</p>
+    </div>
+    <div class="win nuitee joue-moi"><p class="win-tete">Windows PowerShell</p>
+      <div class="console">
+        <p class="dit">L’historique, une seule fois&nbsp;:</p>
+        <div class="copier longue"><code>.\.venv\Scripts\python <span class="colle">-m research.download</span> 1h
+.\.venv\Scripts\python <span class="colle">-m research.download</span> fill
+.\.venv\Scripts\python <span class="colle">-m research.download</span> funding
+.\.venv\Scripts\python <span class="colle">-m research.panel</span></code></div>
+        <p class="dit">Le test final, autant de fois que tu veux&nbsp;:</p>
+        <div class="copier"><code><i>PS C:\nether&gt; </i><span>.\.venv\Scripts\python <span class="colle">-m research.final</span></span></code></div>
+        <p class="repond vient" style="--quand:.9s"><b>retenue</b> Sharpe 1.18 | <b>total +19.5%</b> | par an +9.7% | volatilité 8.2% | pire baisse 7.3% | 10.9 trades/j | réussite 43.7% | 2025: +0.6% 2026: +18.8%</p>
+      </div></div>
+  </div>
+</section>
+
+<div class="passage" style="--de: #d9e9e3; --vers: #0a222a" data-encre aria-hidden="true"><i class="fond" style="top: 52.6%"></i></div>
+
+<section id="reel" class="chapitre fond" data-encre="blanche">
+  <h2>Avant d’y mettre ton argent</h2>
+  <p>Ce guide te fait lancer les bots avec leurs dollars fictifs. Il ne les branche pas à ton compte.</p>
+  <p>Le fichier <code>README.md</code> décrit la suite et ses conditions&nbsp;: trois mois de simulation conformes, l’argent fictif de la plateforme ensuite, une clé sans droit de retrait et au moins 5&nbsp;000&nbsp;$ par plateforme, 10&nbsp;000&nbsp;$ en Passif. Depuis la France, au 21&nbsp;décembre 2026, ce mode est presque fermé.</p>
+</section>
+
+<div class="passage" style="--de: #0a222a; --vers: #d9e9e3" data-encre aria-hidden="true"><i class="fond" style="bottom: 52.6%"></i></div>
+
+<section id="enlever" class="chapitre clair" data-encre="noire">
+  <h2>Désinstaller</h2>
+  <p>Si tu as demandé la relance automatique, retire-la d’abord&nbsp;: <code>.\.venv\Scripts\python <span class="colle">-m bot</span> autostart off</code>. Arrête ensuite les bots, ferme leurs fenêtres et supprime <code class="colle">C:\nether</code>. Python se désinstalle dans les paramètres de Windows, avec tes autres applications.</p>
+</section>
+</div>
+</div>
+</main>
+
+<!-- site -->
+<div class="passage" style="--de: #d9e9e3; --vers: #000000" data-encre aria-hidden="true"></div>
+<nav popover id="pages" class="pages" aria-label="Les pages du site">
+  <p><b class="grand">Nether</b> <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span> <button type="button" popovertarget="pages" popovertargetaction="hide">Fermer</button></p>
+  <a class="nuit" href="sous-la-surface.html"><b>Sa méthode</b><span>Comment il choisit, ce qu’il mise, quand il coupe</span></a>
+  <a class="midi clair" href="gains-et-pertes.html"><b>Gains et pertes</b><span>Ses résultats, année par année, trade par trade</span></a>
+  <a class="soir" href="live.html"><b>Le live</b><span>Le voir trader, et payer moins cher</span></a>
+  <a class="brume clair" href="appli.html"><b>L’appli</b><span>Ses positions et ses décisions, en direct sur ton PC</span></a>
+</nav>
+
+<footer class="pied"><div class="large">
+  <div class="pile">
+    <p>Les rendements affichés viennent de tests rejoués sur les prix passés, frais compris. Ils ne préjugent pas des résultats futurs. Les contrats perpétuels sont des produits à risque&nbsp;: tu peux perdre tout ton capital.</p>
+    <p>C’est un logiciel que tu fais tourner <span class="colle">toi-même.</span> Je ne gère l’argent de personne et je ne te dis pas quoi acheter. Situation des plateformes vérifiée le 21&nbsp;décembre 2026.</p>
+  </div>
+  <ul>
+    <li><a href="sous-la-surface.html">Sa méthode</a></li>
+    <li><a href="gains-et-pertes.html">Gains et pertes</a></li>
+    <li><a href="live.html">Le live</a></li>
+    <li><a href="appli.html">L’appli</a></li>
+    <li><a href="installation.html" aria-current="page">Guide d’installation</a></li>
+    <li><a href="remboursement.html">Remboursement</a></li>
+    <li><a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a></li>
+    <li><a href="remboursement.html#formulaire">Renoncer au contrat ici</a></li>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="mentions-legales.html#vente">Conditions de vente</a></li>
+  </ul>
+</div></footer>
+<script src="reglages.js"></script>
+<script src="commun.js"></script>
+<!-- /site -->
+<script src="sommaire.js"></script>
+<script>
+/* Un bouton par commande. L'invite « PS C:\nether> » se voit mais ne se copie pas. Si le navigateur refuse le presse-papiers, le texte est sélectionné à la place. */
+document.querySelectorAll(".copier").forEach((bloc, n) => {
+  const code = bloc.querySelector("code > span:only-of-type") || bloc.querySelector("code"), bouton = document.createElement("button"), dit = document.createElement("span");
+  code.id = `commande-${n}`; dit.textContent = "Copier"; dit.setAttribute("aria-live", "polite");
+  bouton.type = "button"; bouton.className = "bougie petite"; bouton.setAttribute("aria-describedby", code.id); bouton.append(dit);
+  bouton.onclick = async () => {
+    try { await navigator.clipboard.writeText(code.textContent); dit.textContent = "Copié"; }
+    catch { getSelection().selectAllChildren(code); dit.textContent = "Fais Ctrl+C"; }
+    setTimeout(() => dit.textContent = "Copier", 2500);
+  };
+  bloc.append(bouton);
+});
+
+/* Chaque fenêtre rejoue le geste une fois, quand on la voit. */
+{ const vu = new IntersectionObserver(l => l.forEach(({isIntersecting, target}) => { if (isIntersecting) { target.classList.add("joue"); vu.unobserve(target); } }), {threshold: .45}); document.querySelectorAll(".joue-moi").forEach(f => vu.observe(f)); }
+</script>
+</body>
+</html>

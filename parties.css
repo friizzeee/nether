@@ -1,0 +1,82 @@
+/* Une partie : la question à gauche, la réponse à droite. Puis les blocs que « Gains et pertes », « Le live » et « L'appli » posent dedans.
+   .corps : la suite d'une scène, de la couleur de son eau. .porte : la page d'après, sous son ciel. */
+.corps { background: var(--m); color: var(--e); --ruban: var(--m); } .corps.midi { --e: #fff; --d: #d9efe9; --plein: #fff; --creux: #000; } .corps.midi :focus-visible { outline-color: var(--feu); }
+.porte { min-height: max(80svh, 34rem); grid-template-rows: auto minmax(0, 1fr); padding-block: clamp(1rem, 6svh, 4rem) 0; color: var(--e); text-decoration: none; } .porte > .large { display: grid; justify-items: center; gap: .9rem; padding-bottom: 1.4rem; text-align: center; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.4; text-wrap: balance; }
+.porte b { font: 700 clamp(3rem, 1rem + 7vw, 7rem)/1 Nether, Repli, sans-serif; letter-spacing: -.028em; text-decoration: underline transparent .06em; text-underline-offset: .12em; transition: text-decoration-color var(--normal); } .porte:hover b { text-decoration-color: currentColor; } .porte:focus-visible { outline-offset: -8px; }
+.porte:has(.vitre) { min-height: max(90svh, 40rem); } .porte:has(.vitre)::after { height: 26%; }
+.porte::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(var(--ok), #0000, var(--m) 55%, #000); } /* l'eau devient profonde, puis finit dans le noir du bas de page */
+.partie { display: grid; grid-template-columns: 5fr 7fr; gap: 1.4rem clamp(2rem, 6vw, 6rem); align-items: first baseline; padding-block: clamp(2.6rem, 7vh, 4rem); } .partie + .partie { border-top: 1px solid var(--trait); }
+.partie h2 { --t: clamp(1.75rem, 1.1rem + 1.8vw, 2.7rem); } .partie > *, .partie > .pile > * { min-width: 0; } .partie:has(> .pile > :is(.win, .table), > .sorties) { align-items: start; } .toute { grid-column: 1 / -1; } .fin { padding-bottom: clamp(4.5rem, 12vh, 7rem); }
+.seule { padding-block: clamp(6.4rem, 14vh, 8rem) clamp(2rem, 5vh, 3rem); }
+
+/* Ses trades, choisis un par un : le récit à gauche, ce qu'on touche à droite. */
+.mer-ok #un-trade { grid-template-rows: auto minmax(24rem, 1fr) auto; } #un-trade .pied-scene { grid-template: "r c" auto "r f" 1fr / 1fr 1.25fr; row-gap: .2rem; } #choix-trade { grid-area: c; } #choix-trade label { flex: 1; } #un-trade .commande { grid-area: f; }
+.recits { grid-area: r; display: grid; gap: 1.4rem; align-self: center; } .recits > div { display: grid; gap: .5rem; }
+.mer-ok .recits > div, .mer-ok .recits p { grid-area: 1 / 1; } .mer-ok .recits > div { pointer-events: none; } .mer-ok .recits p.la { pointer-events: auto; } .mer-ok .recits p { opacity: 0; visibility: hidden; transition: opacity .18s, visibility 0s .18s; } .mer-ok .recits p.la { opacity: 1; visibility: visible; transition: opacity .4s .12s, visibility 0s; }
+html:not(.mer-ok) :is(#choix-trade, #un-trade .commande, #lancer) { display: none; } html:not(.mer-ok) .recits h3 { position: static; width: auto; height: auto; clip-path: none; }
+
+/* Ses cent trades : une barre par centième, la ligne d'eau à zéro. Le total monte, puis il redescend. */
+.cent { --eau: 68.3%; margin-top: 1rem; } .barres { position: relative; display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); column-gap: clamp(1px, .2vw, 3px); height: clamp(17rem, 46vh, 25rem); margin-top: 6.6rem; cursor: crosshair; }
+.barres::before { content: ""; position: absolute; left: 50%; width: 100vw; translate: -50%; top: var(--eau); bottom: -.6rem; background: linear-gradient(#0f3f48, #12303c); border-top: 2px solid #dfeeea; }
+.barres i { position: relative; } .barres i::before { content: ""; position: absolute; inset: auto 0 calc(100% - var(--eau)); height: calc(var(--v) / 148.5 * 100%); min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #fff 45%, #dedad2); transform-origin: 50% 100%; transition: transform .5s var(--pose); }
+.barres i.bas::before { inset: calc(var(--eau) + 2px) 0 auto; border-radius: 0 0 4px 4px; background: linear-gradient(#a9c4c6, #7fa3a9); transform-origin: 50% 0; } .barres i::before { transition: transform .5s var(--pose), opacity var(--vite); } .barres i.attend::before { transform: scaleY(0); } .barres.vues i.attend::before { transform: none; opacity: .28; }
+.barres .pancarte { --fil-l: 0px; position: absolute; left: 0; top: 0; min-width: 9.5rem; text-align: center; white-space: nowrap; padding: .45rem .8rem .55rem; pointer-events: none; } .barres .pancarte::before { bottom: auto; top: 100%; height: var(--chute, 1rem); left: calc(50% - 1px + var(--ecart, 0px)); }
+.axe { max-width: none; position: relative; display: grid; grid-template-columns: 44fr 56fr; font-weight: 600; font-size: 1rem; line-height: 1.3; padding-top: 1.1rem; } .axe b { display: block; font: 700 1.5rem/1.15 Nether, Repli, sans-serif; } .axe span + span { text-align: right; } .cent .commande { margin-top: .5rem; }
+figcaption { margin-top: .9rem; font-size: 1rem; line-height: 1.45; color: var(--d); max-width: 44em; }
+
+.sorties { max-width: none; display: grid; gap: 1.8rem; } .sorties dt { font-size: 1.1875rem; } .sorties dd { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.4rem; align-items: center; color: var(--d); } .sorties .grand { font-size: clamp(1.6rem, 1.2rem + 1.1vw, 2.1rem); white-space: nowrap; color: var(--e); }
+.sorties i { height: 1.6rem; border-radius: .3rem; background: linear-gradient(#fff 55%, #dedad2); width: max(4px, calc(100% * var(--n) / 5254)); } .sorties dd > i { grid-row: 1; grid-column: 2; } .sorties dd > span { grid-column: 2; }
+
+/* Deux barres partent du même zéro : ce que rapportent ses paris, en noir, ce que perdent ses achats, en blanc. */
+.camps { max-width: none; display: grid; gap: .9rem; margin-top: 1.4rem; --zero: calc(100% * 1530 / 5010); } .camps div { position: relative; display: grid; grid-template-columns: var(--zero) 1fr; align-items: center; min-height: 3.6rem; } .camps div::after { content: ""; position: absolute; left: calc(var(--zero) - 1px); top: -.45rem; bottom: -.45rem; width: 2px; background: #dfeeea; }
+.camps i { grid-area: 1 / 2; height: 100%; background: #000; border-radius: 0 .35rem .35rem 0; } .camps .perd i { grid-area: 1 / 1; background: linear-gradient(#fff 55%, #dedad2); border-radius: .35rem 0 0 .35rem; } .camps span { grid-area: 1 / 2; z-index: 1; padding-inline: 1.1rem; font-weight: 600; line-height: 1.25; } .camps .grand { display: block; font-size: 1.6rem; }
+/* Sa courbe : la ligne d'eau, c'est l'argent du départ. */
+.trace { --eau: 77.8%; position: relative; height: clamp(17rem, 48vh, 26rem); margin-top: 1.4rem; cursor: crosshair; touch-action: pan-y; } .trace::before { content: ""; position: absolute; left: 50%; width: 100vw; translate: -50%; top: var(--eau); bottom: 0; background: linear-gradient(#075349, #0a6b60); border-top: 2px solid #dfeeea; }
+.trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .trace path { fill: none; stroke: #fff; stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; } .trace .coupe { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(255 255 255 / .4); }
+.trace .an { position: absolute; top: 0; padding-left: 1.1rem; font-weight: 600; line-height: 1.3; } .trace .an:first-of-type { padding-left: 0; } .trace .an b { display: block; font: 700 clamp(1.8rem, 1.2rem + 1.8vw, 2.9rem)/1.1 Nether, Repli, sans-serif; letter-spacing: -.015em; }
+.trace .point { position: absolute; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #0a6b60; pointer-events: none; }
+.mer-ok #annees { padding-bottom: 0; --hz: 72%; } .mer-ok #annees .tete-scene { pointer-events: none; } #annees .annee { color: #fff; } #annees .annee.seche { color: #000; } /* au-dessus de l'eau, l'encre est noire */
+.partie .table { max-width: 46rem; } #table-fonte tbody { columns: 3 11rem; display: block; } #table-fonte thead { position: absolute; clip-path: inset(50%); } #table-fonte tr { display: flex; justify-content: space-between; break-inside: avoid; } #table-fonte .table, #table-fonte { max-width: none; }
+.aveux dd { color: var(--d); } .aveux > :is(h2, h3) { position: sticky; top: 6rem; align-self: start; } .aveux dl { max-width: none; } .aveux dl > div { padding-block: 1.5rem 1.6rem; border-top: 1px solid var(--trait); } .aveux dl > div:first-child { padding-top: 0; border: 0; } .aveux dt { font: 700 clamp(1.35rem, 1.1rem + .8vw, 1.75rem)/1.15 Nether, Repli, sans-serif; letter-spacing: -.01em; word-spacing: .04em; margin-bottom: .4rem; text-wrap: balance; }
+
+/* Ses décisions d'un soir, une colonne par bougie. */
+.ordres { max-width: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); line-height: 1.35; font-size: 1rem; text-align: center; } .ordres span { display: block; } .ordres i { font-style: normal; } #soiree .pied-scene { grid-template-columns: minmax(0, 1fr); text-align: center; } #soiree .pied-scene > p { max-width: none; } .ordres b { display: block; font: 700 1.35rem/1.25 Nether, Repli, sans-serif; } #prochaine { font-variant-numeric: tabular-nums; }
+
+/* L'appli : l'écran de PC debout dans l'eau, et le bouton qui rejoue le trade, posé devant. */
+#moniteur { min-height: max(100svh, 50rem); row-gap: 1.1rem; } #moniteur h1 { font-size: clamp(2.5rem, 1rem + 4vw, 4.6rem); } #moniteur .pied-scene { grid-template-columns: 1fr auto; align-items: center; } #moniteur .pied-scene p { max-width: none; } #moniteur small { display: block; color: var(--d); }
+
+/* Les captures de l'appli : on choisit une ligne, la sienne arrive et s'approche. */
+.ecran { display: grid; grid-template-columns: 7fr 5fr; gap: 1.6rem clamp(1.6rem, 3vw, 3rem); align-items: start; padding-bottom: clamp(3rem, 8vh, 4.5rem); }
+.cadre { position: relative; overflow: clip; min-height: 0; aspect-ratio: 16 / 9; border: .55rem solid #000; border-radius: .8rem; background: #0a222a; } .cadre img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; transform-origin: 0 0; opacity: 0; transition: transform .8s var(--pose), opacity .3s; } .cadre img.la { opacity: 1; }
+.cadre i { position: absolute; border-radius: .5rem; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .55); opacity: 0; transition: opacity var(--normal); } .cadre.pres i { opacity: 1; }
+.lecture { display: grid; gap: .4rem; max-width: none; } .lecture button { display: grid; gap: .3rem; width: 100%; padding: .75rem 1.1rem .85rem; border: 0; border-radius: .55rem; background: none; color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 22%, transparent); transition: background-color var(--vite), color var(--vite), box-shadow var(--vite); }
+.lecture b { font: 700 1.3rem/1.2 Nether, Repli, sans-serif; } .lecture button:hover { box-shadow: inset 0 0 0 2px currentColor; } .lecture button[aria-pressed=true] { background: #000; color: #fff; } .js .lecture button[aria-pressed=false] span { display: none; }
+
+/* Une journée entière, avec ses propres ciels : ils changent avec l'heure qu'on choisit (journee.js). */
+.intro-jour { padding-bottom: 2rem; align-items: center; } .intro-jour .choix { display: grid; }
+#journee { --z: #0c1128; min-height: max(88svh, 46rem); padding: 0 0 .9rem; background: linear-gradient(#0a0e24, #161d42 40%, #343f78 54%, #5d6aa6 60%, #070b1c 60.2%); color: #fff; --e: #fff; --d: #cfe0dd; --plein: #fff; --creux: #000; } #journee[data-encre=noire] { --z: #cfe3ea; } #journee > .large { width: calc(100% - 2 * clamp(1.1rem, 3vw, 2.5rem)); }
+.tableau { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; } .tableau .pancarte { --fil-l: 2.6rem; margin-top: 2.6rem; } .tableau .pancarte::before { left: 2.4rem; }
+.gain { position: absolute; left: 0; top: 0; z-index: 1; padding: .1rem .45rem .15rem; background: #000; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; } .gain.la { opacity: 1; }
+.compte { min-width: 17rem; } .compte b { font-size: clamp(2.2rem, 1.5rem + 2vw, 3.2rem); margin-block: .15rem .3rem; } .compte small + small { margin-top: .1rem; }
+.place { width: min(33rem, 52vw); } .dit-il { display: block; } #phrase { font-size: 1.1875rem; line-height: 1.4; } #gestes { margin-top: .4rem; font-size: 1rem; } #gestes span { white-space: nowrap; color: #fff; font-weight: 600; }
+.commande-jour { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.sous-jour { padding-block: 1.4rem clamp(4.5rem, 12vh, 7rem); max-width: none; }
+
+#annees, #journee, .barres { touch-action: pan-y; }
+html:not(.mer-ok) .porte::after { height: 14rem; } html:not(.mer-ok) .clair > .scene, html:not(.mer-ok) .porte { padding-bottom: 14rem; background: linear-gradient(var(--ok), var(--z), var(--z) calc(100% - 14rem), var(--m)); }
+html:not(.js) :is(#cent, #trace) { display: none; } html:not(.mer-ok) :is(#journee, .intro-jour input) { display: none; }
+
+/* Fenêtre plus haute que large : la capture passe au-dessus des lignes et reste en vue pendant qu'on les choisit. Jamais plus de la moitié de l'écran (--haut), et la ligne choisie s'arrête dessous, au doigt comme au clavier. */
+@media (max-width: 1020px) and (max-aspect-ratio: 1), (max-width: 620px) { .ecran { --haut: min(50svh, (100vw - 2 * var(--bord)) * .5625); grid-template-columns: minmax(0, 1fr); gap: 1rem; } .cadre { position: sticky; top: 4.6rem; z-index: 1; height: var(--haut); } .lecture button { scroll-margin: calc(5.2rem + var(--haut)) 0 1rem; } }
+@media (max-width: 1020px) { .sorties dd > span { grid-column: 1 / -1; } #un-trade .pied-scene { grid-template: "c" "r" "f" / minmax(0, 1fr); row-gap: .8rem; } .recits { align-self: start; } }
+@media (max-width: 760px) {
+  .partie { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .partie .gros { font-size: 1.125rem; line-height: 1.45; } .aveux > :is(h2, h3) { position: static; }
+  .mer-ok #un-trade { grid-template-rows: auto minmax(18.5rem, 1fr) auto; } #un-trade .pied-scene { margin-top: .5rem; } #choix-trade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; } #choix-trade label { padding-inline: .6rem; align-content: start; } #choix-trade small { font-size: .875rem; line-height: 1.25; }
+  .sorties dd { grid-template-columns: 1fr; } .sorties dd > i { grid-column: 1; grid-row: 2; } .sorties dd > span { grid-column: 1; } .barres { height: 19rem; } .axe b { font-size: 1.3rem; }
+  .ecran { --haut: min(50svh, (100vw - 2 * var(--bord)) * .75); } .cadre { aspect-ratio: 4 / 3; border-width: .35rem; } .lecture b { font-size: 1.2rem; } #moniteur { min-height: 0; } #moniteur .pied-scene { grid-template-columns: minmax(0, 1fr); }
+  .intro-jour .choix { gap: .4rem; } .tableau { flex-direction: column; gap: .5rem; } .tableau .pancarte { width: 100%; margin-top: 1.6rem; --fil-l: 1.6rem; } .tableau .dit-il { margin-top: 0; } .dit-il::before { display: none; } .place { width: 100%; } .compte b { font-size: 2.1rem; margin-block: .1rem .2rem; } .compte b ~ small { display: flex; justify-content: space-between; } .commande-jour { grid-template-columns: 1fr; gap: .4rem; justify-items: center; } .commande-jour .commande { width: 100%; }
+  .camps span { padding-inline: .7rem; font-size: 1rem; } .camps .grand { font-size: 1.35rem; } .camps .perd span { padding-right: 0; }
+  .ordres { font-size: .875rem; } .ordres b { font-size: .9375rem; } .ordres i { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } #annees .plateforme { font-size: min(1rem, 4.4vw); gap: .3rem; } #annees .plateforme span { font: 600 .8125rem/1 Texte, Repli, sans-serif; }
+}
+@media (max-width: 430px) { #un-trade .pancarte { padding-inline: .55rem; font-size: .9375rem; } }
+@media (max-width: 375px) { #choix-trade label { padding-inline: .45rem; } #choix-trade small { font-size: .8125rem; } .ordres b { font-size: .84rem; } }

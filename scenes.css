@@ -1,0 +1,39 @@
+/* Une scène est une mer avec ses bougies. .plateau est la place libre : le script y pose les bougies, elles ne touchent donc jamais le texte.
+   .suit : la pancarte d'une bougie. .seuil : un niveau, tendu comme un fil. .annee : ce qui est écrit au pied. */
+.scene { position: relative; isolation: isolate; display: grid; grid-template-rows: auto minmax(19rem, 1fr) auto; min-height: 100svh; padding-block: 5.6rem 2.5rem; overflow: clip;
+  --hz: 78%; --s: 1; background: linear-gradient(#0000 91%, var(--m)), linear-gradient(var(--z) calc(var(--hz) * (1 - 1 / var(--s))), var(--h) calc(var(--hz) * (1 - .4 / var(--s))), var(--b) calc(var(--hz) * (1 - .15 / var(--s))), var(--r) calc(var(--hz) * .97) var(--hz), color-mix(in srgb, var(--b) 88%, var(--m)) calc(var(--hz) * (1 + .14 / var(--s))), color-mix(in srgb, var(--h) 70%, var(--m)) calc(var(--hz) * (1 + .36 / var(--s)))); } /* le ciel et l’eau au repos, le temps que la carte graphique se réveille. --hz : l’horizon. --s : le ciel tassé */
+.scene > .mer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; }
+.scene > * { min-width: 0; } .tete-scene { grid-row: 1; } .plateau { grid-row: 2; } .pied-scene { grid-row: 3; }
+.commande { min-width: 0; } .bornes { max-width: none; display: flex; justify-content: space-between; font-weight: 600; font-size: 1rem; }
+.suit { position: absolute; left: 0; top: 0; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity var(--vite); z-index: 2; } .suit.la { visibility: visible; opacity: 1; }
+.suit .pancarte { --fil-l: 0px; translate: -50% -100%; white-space: nowrap; padding: .5rem .8rem .55rem; } .suit .pancarte::before { bottom: auto; top: 100%; height: calc(1.1rem + var(--rallonge, 0px)); left: calc(50% - 1px + var(--ecart, 0px)); }
+@media (max-width: 760px) { .suit .pancarte { white-space: normal; max-width: calc(100vw - 1rem); } } @media (max-width: 359px) { .suit.deux .pancarte { max-width: calc(50vw - .9rem); } }
+.suit.libre .pancarte::before { display: none; } .suit.pendue .pancarte { --fil-l: 1.6rem; } .suit.pendue .pancarte::before { top: auto; bottom: 100%; height: var(--fil-l); }
+.seuil { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity var(--normal); height: 2px; background: #000; } .seuil.la { opacity: 1; } .seuil.dans-leau { background: #fff; } .seuil.surface { background: none; }
+.seuil .pancarte { --fil-l: .8rem; position: absolute; left: 0; top: .8rem; padding: .3rem .7rem .4rem; font-size: 1rem; white-space: nowrap; } .seuil .pancarte::before { left: 1.4rem; } .seuil.dans-leau .pancarte::before { background: #fff; } .seuil.droite .pancarte { left: auto; right: 0; } .seuil.debout .pancarte { top: auto; bottom: .8rem; } .seuil.debout .pancarte::before { bottom: auto; top: 100%; }
+.seuil .pancarte { transition: opacity var(--vite); } .seuil.passe .pancarte { opacity: 0; }
+.seuil.bout .pancarte { left: auto; right: 0; top: -1.05rem; } .seuil.bout .pancarte::before { display: none; } .seuil.bout.gauche .pancarte { left: 0; right: auto; }
+.suit.dessous .pancarte { translate: -50% 0; } .suit.dessous .pancarte::before { top: auto; bottom: 100%; }
+.annee { position: absolute; z-index: 1; left: 0; top: 0; width: 0; display: grid; grid-template-columns: 0; justify-items: center; text-align: center; font-weight: 700; font-size: 1.0625rem; line-height: 1.1; white-space: nowrap; pointer-events: none; } .annee.plateforme { font: 700 1.35rem/1 Nether, Repli, sans-serif; } .annee .pancarte i { font-style: normal; } .annee .pancarte { --fil-l: calc(1.6rem + var(--rallonge, 0px)); white-space: nowrap; } .annee.dessus .pancarte::before { top: 100%; bottom: auto; height: calc(var(--fil-l) - .7rem); } .annee span:not(.pancarte) { font-weight: 400; font-size: 1rem; }
+.tete-scene { display: grid; grid-template-columns: 1.85fr 1fr; gap: 1.2rem clamp(1.6rem, 4vw, 4rem); align-items: start; }
+/* Derrière le menu, une scène montre son zénith, puis l'eau où elle finit. */
+[data-encre]:has(> .scene) { --ruban: var(--z) .6 var(--m) .95; }
+/* Une deuxième scène dans un chapitre est une image dans la page, pas un nouveau ciel. */
+.encadree { width: min(100% - 2 * var(--bord), 84rem); margin-inline: auto; border-radius: .8rem; }
+.pied-scene { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
+/* Sous un texte posé en bas de scène, l'eau est toujours assez sombre pour le lire. */
+.pied-scene { position: relative; } .pied-scene::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; translate: -50%; top: calc(-1 * var(--voile, 3rem)); bottom: -3rem; background: linear-gradient(#0000, var(--m) var(--voile, 3rem)); }
+.heure-mot { position: absolute; left: 0; top: 0; pointer-events: none; } .heure-mot .pancarte { --fil-l: .9rem; translate: -50% .9rem; padding: .3rem .6rem .35rem; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; }
+/* .nom : un mot en lettres pleines, debout sur l'eau, une bougie au bout. La mer le redessine au même endroit avec son reflet (scenes.js, enseigne), et celui de la page s'efface. 3.84 : la largeur du nom et de sa bougie, pour un corps de 1. 2.3 : celle du prix. */
+.plateau:has(.nom) { container-type: inline-size; display: grid; align-content: end; width: min(100% - 2 * var(--bord), 84rem); margin-inline: auto; }
+.nom { max-width: none; font: 700 min(100cqw / 3.84, .43 * var(--H, 100svh))/.72 Nether, Repli, sans-serif !important; letter-spacing: -.01em; margin-left: -.046em; white-space: nowrap; user-select: none; pointer-events: none; } .nom.prix { font-size: min(100cqw / 2.3, .5 * var(--H, 100svh)) !important; margin-left: -.015em; } .nom i { display: inline-block; }
+.vivante ~ .acte .nom, .scene.vivante .nom { opacity: 0; transition: opacity .4s .6s; }
+.porte .nom { justify-self: center; padding-right: .3em; font-size: min(100cqw / 2.3, 34svh) !important; text-decoration: none; } .porte .plateau:has(.nom) { padding-bottom: 24svh; }
+/* .vitre : ce qu'affiche l'écran de PC d'une scène, une image ou un film. scenes.js la cale sur l'écran. Sans carte graphique elle reste dans la page, dans un cadre noir. */
+.vitre { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: fill; } .mer-ok .vitre { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; opacity: 0; pointer-events: none; }
+html:not(.mer-ok) .vitre { border: .55rem solid #000; border-radius: .8rem; }
+html:not(.mer-ok) .scene { min-height: 0; grid-template-rows: auto; gap: 2rem; background: linear-gradient(var(--z), var(--h) 60%, var(--m)); } html:not(.mer-ok) .clair .scene { background: linear-gradient(var(--z), var(--h)); }
+.midi .pied-scene { color: #fff; --e: #fff; --d: #d9efe9; }
+html:not(.mer-ok) :is(.plateau, .vue, .scene > :is(.suit, .seuil, .annee, .heure-mot)) { display: none; } html:not(.mer-ok) .plateau:has(.nom) { display: grid; } html:not(.mer-ok) .plateau:has(.vitre) { display: block; width: min(100% - 2 * var(--bord), 60rem); margin-inline: auto; } html:not(.mer-ok) .pied-scene { grid-template-columns: 1fr; }
+@media (max-width: 1020px) { .tete-scene { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { html:not(.mer-ok) .vitre { border-width: .35rem; } .encadree { width: 100%; border-radius: 0; } .scene { padding-block: 4.8rem 1.5rem; grid-template-rows: auto minmax(16rem, 1fr) auto; } .pied-scene { grid-template-columns: 1fr; } .heure-mot .pancarte { padding: .15rem .3rem .2rem; font-size: .9375rem; } }

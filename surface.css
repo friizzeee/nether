@@ -1,0 +1,78 @@
+/* Les figures de « Sa méthode ». Chaque scène est une fenêtre sur la mer, au ciel d'une des six heures. */
+.chapitre .scene { min-height: min(41rem, 88svh); margin: 0; padding: 1.7rem 5% 1.5rem; border-radius: .8rem; color: var(--e); }
+.chapitre .tete-scene { grid-template-columns: 1fr; gap: .7rem; } .chapitre .tete-scene > p { padding: 0; max-width: 42em; }
+.chapitre .pied-scene { grid-template-columns: 1fr; gap: .4rem; } .chapitre .pied-scene::before { bottom: -1.5rem; } .chapitre p.pied-scene { max-width: none; } .chapitre .pied-scene.cles { display: flex; gap: .3rem 2.4rem; } .chapitre .dates { display: block; height: 1.6rem; }
+.scene:is(.soir, .nuit, .aube, .orage) :focus-visible { outline-color: var(--feu); } .scene.eau { --z: #cfe3dc; --h: #9cc6bc; --b: #5f9f95; --r: #f6d9a0; --m: #0a6b60; --l: #dde3da; } .scene.eau .pied-scene { --e: #fff; --d: #d9efe9; color: #fff; }
+.dates span { position: absolute; left: calc(var(--x) * var(--part, 1)); translate: -50%; white-space: nowrap; } .dates span:first-child { translate: 0; } .dates span:last-child { translate: -100%; }
+
+/* Une couleur par profondeur. */
+#surveille { --avant: #d9e9e3; --z: #d9e9e3; } #choisit { --avant: #d9e9e3; --z: #d0e4dd; } #prime { --avant: #d0e4dd; --z: #c7dfd7; } #mise { --avant: #c7dfd7; --z: #bfdad1; } #coupe { --avant: #bfdad1; --z: #b7d5cb; --h: #86b3a8; } #donne { --avant: #b7d5cb; --z: #aed0c6; --h: #86b3a8; } #freins { --avant: #aed0c6; --z: #a6cbc0; --h: #7dada2; } #profils { --avant: #a6cbc0; --z: #9ec6bb; } #tests { --avant: #9ec6bb; --z: #96c1b5; }
+#pannes { --z: #c7dfd7; }
+
+.inverse > h2 { order: 2; }
+
+/* 700 heures de prix */
+.fenetre { position: relative; border-radius: .8rem; background: linear-gradient(#5f9f95, #3c8378 70%, #2f7368); color: #000; } .fenetre figcaption { border-radius: 0 0 .8rem .8rem; }
+#heures { --haut: 5.5rem; margin-top: 1rem; padding: var(--haut) 0 0; } #heures canvas { width: 100%; height: clamp(15rem, 40svh, 22rem); touch-action: pan-y; cursor: crosshair; } #heures > i { position: absolute; left: -.5rem; top: calc(var(--haut) - .5rem); width: 1rem; height: 1rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #000; pointer-events: none; }
+#heures > .pancarte { position: absolute; right: clamp(1rem, 4vw, 3rem); top: 1.6rem; } #heures figcaption { padding: 1.1rem clamp(1rem, 2.4vw, 1.8rem) 1.3rem; background: #000; color: #fff; font-size: 1.0625rem; line-height: 1.45; max-width: none; margin: 0; }
+
+/* Deux bougies graduées en journées normales */
+.mesure { align-items: center; } .etalon { --u: 5.6rem; --w: 5.4rem; position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; justify-items: center; padding: 6.6rem 0 0 4.5rem; }
+.etalon::before { content: ""; position: absolute; left: 0; right: 0; bottom: 4.4rem; height: calc(3 * var(--u) + 2px); background: repeating-linear-gradient(0deg, #000 0 2px, #0000 2px var(--u)); }
+.etalon::after { content: "3 jours\A 2 jours\A 1 jour"; white-space: pre; position: absolute; left: 0; bottom: 4.7rem; height: calc(3 * var(--u)); line-height: var(--u); font-weight: 700; translate: 0 calc(.9rem - .5 * var(--u)); }
+.etalon > div { position: relative; display: grid; justify-items: center; } .etalon .cierge { position: relative; background: url(cierge.webp) 50% 0 / 100% auto no-repeat; width: var(--w); height: calc(var(--n) * var(--u) + var(--w) * .386); }
+.etalon .pancarte { --fil-l: 0px; position: absolute; left: 50%; bottom: calc(4.4rem + var(--n) * var(--u) + var(--w) * .386 + .9rem); translate: -50%; white-space: nowrap; padding: .5rem .8rem .55rem; font-size: 1rem; } .etalon .pancarte::before { top: 100%; bottom: auto; height: .9rem; }
+.etalon span { height: 4.4rem; padding-top: .7rem; font-size: 1rem; line-height: 1.25; text-align: center; max-width: 9.5em; }
+
+/* Le classement : cinq zones, à l'échelle des 60 places */
+.jeu > p { margin: .5rem 0 1.4rem; } #promenade .pied-scene { --voile: 2rem; }
+.places { max-width: none; display: grid; grid-template-columns: 15fr 9fr 12fr 9fr 15fr; gap: 0 4px; font-size: 1rem; line-height: 1.25; } .places li { position: relative; padding: .75rem .3rem 0 0; color: var(--d); } .places li::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: currentColor; transition: height var(--vite); } .places b { display: block; font-weight: 700; } .places li.la { color: var(--e); } .places li.la::before { height: 8px; }
+.verdict { font-size: 1.1875rem; line-height: 1.4; max-width: 44em; min-height: 3.4em; } .verdict .grand { display: block; font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem); margin-bottom: .2rem; }
+
+.cles { flex-wrap: wrap; font-weight: 600; font-size: 1rem; }
+.recit { max-width: none; display: grid; gap: 1.1rem; } .recit li { display: grid; grid-template-columns: 6.8rem 1fr; gap: 1rem; align-items: baseline; } .recit b { font: 700 1.7rem/1 Nether, Repli, sans-serif; white-space: nowrap; }
+.toute summary { font-size: 1.0625rem; } #limites td { white-space: nowrap; } td small, th small { display: block; font-weight: 400; color: var(--d); }
+
+/* Le capital, vu comme une ligne de flottaison */
+.onde { padding: 1.6rem 0 0; background: linear-gradient(#a9cfc5, #4f968b 72%); } .onde h3 { padding-inline: clamp(1rem, 2.4vw, 1.8rem); } .onde figcaption { padding: 1rem clamp(1rem, 2.4vw, 1.8rem) 1.2rem; background: #04363a; color: #fff; font-size: 1.0625rem; line-height: 1.45; max-width: none; margin: 0; }
+.courbe { position: relative; height: clamp(17rem, 46svh, 25rem); margin-top: .6rem; touch-action: pan-y; cursor: crosshair; background: linear-gradient(#0000 var(--eau), #0a6b60 var(--eau), #04363a); } .courbe::before { content: ""; position: absolute; left: 0; right: 0; top: var(--eau); height: 2px; background: #f6fffb; }
+.courbe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(-1rem 0); } .courbe path { fill: none; stroke: #fff; stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; } .courbe path.passif { stroke: #000; stroke-width: 3; }
+.courbe i { position: absolute; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #04363a; pointer-events: none; } .courbe i.passif { width: .85rem; height: .85rem; margin: -.425rem 0 0 -.425rem; background: #000; box-shadow: 0 0 0 3px #f6fffb; }
+.courbe em { position: absolute; font-style: normal; font-size: 1rem; line-height: 1.2; white-space: nowrap; padding: .4rem .7rem .45rem; background: #000; color: #fff; transform: translate(calc(-100% - .9rem), -115%); pointer-events: none; } .courbe em b { font: 700 1.2rem/1 Nether, Repli, sans-serif; margin-left: .2rem; } .courbe em.dessous { transform: translate(calc(-100% - .9rem), 30%); } .courbe em.droite { transform: translate(1rem, -115%); } .courbe em.droite.dessous { transform: translate(1rem, 30%); }
+.courbe .niveau { --fil-l: 1.6rem; position: absolute; left: clamp(1rem, 2.4vw, 1.8rem); bottom: calc(100% - var(--eau) + 1.6rem); font-size: 1rem; padding: .3rem .7rem .4rem; transition: opacity var(--vite); } .courbe .niveau::before { left: 1.4rem; bottom: auto; top: 100%; } .courbe.lue .niveau { opacity: 0; }
+.courbe .an, .courbe .jour { position: absolute; bottom: .7rem; padding-left: clamp(1rem, 2.4vw, 1.8rem); color: #fff; font-weight: 600; font-size: 1rem; line-height: 1.2; } .courbe .jour { padding: 0; translate: -50%; white-space: nowrap; opacity: 0; } .courbe.lue .jour { opacity: 1; } .courbe.lue .an { opacity: 0; }
+
+/* Le fil du temps : en pointillé, les prix qui ont servi au réglage ; en plein, ceux qu'il découvre */
+.amorce { max-width: none; display: grid; grid-template-columns: 3fr 1.35fr 2fr; margin-top: 1.2rem; } .amorce li { position: relative; padding: 1.7rem 1.4rem 0 0; } .amorce b { display: block; font: 700 clamp(1.45rem, 1.1rem + 1.1vw, 2rem)/1.1 Nether, Repli, sans-serif; margin-bottom: .35rem; }
+.amorce li::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: repeating-linear-gradient(90deg, #3d5a54 0 7px, #0000 7px 12px); } .amorce li:last-child::before { top: -3px; height: 9px; border-radius: 5px; background: linear-gradient(#fff 45%, #d9d5cd); box-shadow: 0 0 0 1px rgb(0 0 0 / .3); } .amorce li:last-child { padding-right: 0; }
+.idees { max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem clamp(1.2rem, 2.6vw, 2.2rem); margin-top: .6rem; } .idees li { position: relative; padding-left: 1.7rem; line-height: 1.4; color: var(--d); } .idees b { display: block; color: var(--e); }
+.idees li::before { content: ""; position: absolute; left: 0; top: .3rem; width: .85rem; height: .85rem; border-radius: .2rem; background: linear-gradient(90deg, #fff 40%, #d9d5cd); box-shadow: 0 0 0 1px rgb(0 0 0 / .22); }
+.idees .garde { grid-column: span 2; padding-left: 2.6rem; padding-bottom: .6rem; } .idees .garde b { font: 700 1.6rem/1.15 Nether, Repli, sans-serif; margin-bottom: .25rem; } .idees .garde::before { width: 1.35rem; height: calc(100% - .9rem); border-radius: .35rem; }
+
+/* L'eau profonde */
+.avis { max-width: none; display: grid; gap: 2.2rem; } .avis li { display: grid; grid-template-columns: 1fr 1.5fr; gap: .4rem clamp(2rem, 4vw, 4rem); align-items: baseline; } .avis p { color: var(--d); }
+#cent-annees .tete-scene { grid-template-columns: 1.5fr 1fr; gap: 1rem clamp(2rem, 4vw, 4rem); align-items: end; } #cent-annees .choix { display: grid; gap: .1rem; }
+.pendue { --fil-l: 9rem; justify-self: center; margin-top: 3rem; font-size: 1.1875rem; padding: 1.2rem 1.6rem 1.3rem; } .pendue b { font-size: clamp(3.4rem, 2.4rem + 3vw, 5.4rem); } .fond .pendue::before { background: #fff; }
+
+.pannes { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem clamp(2rem, 4vw, 4rem); } .pannes dt { font: 700 1.4rem/1.1 Nether, Repli, sans-serif; margin-bottom: .35rem; } .jamais { display: grid; gap: 1.1rem; }
+#souffle { min-height: 34rem; }
+#duel .pancarte { padding: .3rem .5rem .35rem; font-size: 1rem; line-height: 1.2; } #plongees { --r: #5d669c; --b: #3d467d; } /* l'horizon assez sombre pour lire les noms en blanc */
+
+/* Les mots pendent à leur corde */
+.corde { max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 3.4rem 0; margin-top: 1rem; } .corde > div { position: relative; border-top: 3px solid #000; padding: var(--chute, 1.6rem) clamp(.5rem, 1.4vw, 1.1rem) 0; } .corde > div::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: var(--chute, 1.6rem); background: #000; }
+.corde > div:nth-child(3n + 2) { --chute: 3.6rem; } .corde > div:nth-child(4n + 3) { --chute: 2.4rem; } .corde > div:nth-child(5n) { --chute: 4.8rem; } .corde dt, .corde dd { background: #000; color: #fff; padding-inline: 1.1rem; } .corde dt { font: 700 1.4rem/1.1 Nether, Repli, sans-serif; padding-top: 1rem; } .corde dd { padding-block: .45rem 1.15rem; font-size: 1.0625rem; line-height: 1.45; }
+
+/* Sans carte graphique, les scènes laissent leurs textes et leurs tableaux. */
+html:not(.mer-ok) .chapitre .scene { min-height: 0; } html:not(.mer-ok) :is(#rang, #souffle, #casse .commande, #choix-tirage, #lab .pied-scene, #duel .cles) { display: none; } html:not(.js) :is(#cire-egale, #place, .commande, .fenetre, .verdict, .jeu > p) { display: none; }
+
+@media (max-width: 760px) {
+  .chapitre .scene { min-height: 36rem; margin-inline: calc(.5rem - var(--bord)); padding-inline: calc(var(--bord) - .5rem); } .inverse > h2 { order: 0; } /* encadrée, comme à l'ordinateur : une image dans la page, pas un nouveau thème */
+  .etalon { --u: 4.6rem; --w: 4.4rem; padding-left: 3.4rem; } .etalon .pancarte { font-size: .9375rem; padding: .4rem .6rem .45rem; }
+  #heures { --haut: 9rem; } #heures > .pancarte { right: 1rem; left: 1rem; } .dates .court { display: none; }
+  .places { grid-template-columns: 1fr; gap: .15rem; } .places li { padding: .1rem 0 .1rem 1.1rem; } .places li::before { inset: .35rem auto .35rem 0; width: 3px; height: auto; } .places li.la::before { width: 8px; height: auto; } .places b { display: inline; margin-right: .3rem; }
+  .amorce { grid-template-columns: 1fr; gap: 0; margin-top: 1rem; } .amorce li { padding: 0 0 1.4rem 1.8rem; } .amorce li::before, .amorce li:last-child::before { inset: 0 auto 0 0; width: 3px; height: auto; background: repeating-linear-gradient(#3d5a54 0 7px, #0000 7px 12px); } .amorce li:last-child::before { left: -3px; width: 9px; background: linear-gradient(90deg, #fff 45%, #d9d5cd); }
+  .idees, .pannes, .avis li, #cent-annees .tete-scene { grid-template-columns: 1fr; } .idees { gap: 1.1rem; } .idees .garde { grid-column: auto; } .recit li { grid-template-columns: 5.4rem 1fr; } .recit b { font-size: 1.4rem; } .courbe em { font-size: .9375rem; padding: .3rem .5rem .35rem; } .courbe em b { font-size: 1.05rem; } .pendue { justify-self: start; --fil-l: 4rem; margin-left: 1rem; } .annee .pancarte { padding: .3rem .4rem .35rem; font-size: .875rem; } #sources .annee, #plongees .annee { font-size: min(.8125rem, 3.6vw); } .suit .pancarte { font-size: .9375rem; }
+}
+@media (min-width: 761px) { #rang .dates { --part: .775; } }
+@media (max-width: 760px) { .mer-ok #cire-egale { grid-template-rows: auto minmax(21rem, 1fr) auto; } } /* de la hauteur : c'est la forme des trois bougies qu'on compare */
+@media (max-width: 430px) { #cire-egale .pancarte { padding-inline: .45rem; font-size: .875rem; } }

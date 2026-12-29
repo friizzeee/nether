@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remboursement de Nether, 14 jours pour changer d’avis</title>
+<meta name="description" content="Tu as 14 jours après l’achat pour te faire rembourser Nether, sans dire pourquoi. Trois cases à remplir, un accusé par e-mail, ton argent sous 14 jours.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Remboursement de Nether, 14 jours pour changer d’avis">
+<meta name="theme-color" content="#d3d7d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a222a' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M22 30h20v34H22z'/%3E%3Cpath fill='%23ff9a29' d='M33 3c1 7 8 11 8 19a9 9 0 0 1-18 0c0-8 7-11 10-19Z'/%3E%3Cpath fill='%23ffedb3' d='M32 14c.5 4 4 6 4 10a4 5 0 0 1-8 0c0-4 3-6 4-10Z'/%3E%3C/svg%3E">
+<link rel="preload" href="nether.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="lecture.css">
+<script>{ const d = document.documentElement; d.className = "js" + (self.WebGL2RenderingContext ? " mer-ok" : ""); try { if (sessionStorage.ciel) { d.style.setProperty("--depart", sessionStorage.ciel); d.classList.add("arrive"); sessionStorage.removeItem("ciel"); } } catch {} addEventListener("pagereveal", e => e.viewTransition && d.classList.remove("arrive")); }</script>
+</head>
+<body class="brume">
+<a class="saut" href="#formulaire">Aller au formulaire</a>
+<header class="tete clair">
+  <nav class="menu" aria-label="Menu">
+    <a class="marque" href="index.html" aria-label="Nether, accueil">Nether</a>
+    <a class="page" href="sous-la-surface.html">Sa méthode</a>
+    <a class="page" href="gains-et-pertes.html">Gains et pertes</a>
+    <a class="page" href="live.html">Le live</a>
+    <a class="page" href="appli.html">L’appli</a>
+    <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span>
+    <a class="bougie petite noire" data-achat href="index.html#acheter">Acheter, <span data-prix>90&nbsp;$</span></a>
+    <button class="ouvre" type="button" popovertarget="pages">Menu</button>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="entree brume clair" data-encre="noire" aria-labelledby="titre">
+  <div class="scene" id="delai">
+    <div class="large tete-scene"><h1 id="titre">Tu changes d’avis&nbsp;? Je&nbsp;te&nbsp;rends&nbsp;tout</h1>
+      <div class="pile"><p class="gros">Tu as 14&nbsp;jours après l’achat pour te rétracter. C’est la loi, et tu n’as pas à dire pourquoi.</p>
+        <p><a class="lien" href="#formulaire">Remplir la demande</a></p></div></div>
+    <div class="plateau"></div>
+    <div class="large pied-scene">
+      <div class="pile"><p class="grand" id="echeance" aria-live="polite">Si tu m’écris le 14e jour, ton argent revient au plus tard 14&nbsp;jours après.</p>
+        <p class="vue">Au-dessus de l’eau, tes 14&nbsp;jours pour m’écrire. En dessous, mes 14&nbsp;jours, au plus, pour te rembourser.</p></div>
+      <div class="commande"><label for="jour">Achat aujourd’hui. Le jour où tu m’écris&nbsp;:</label><input class="fil" type="range" id="jour" min="0" max="14" step="1" value="0"><p class="bornes" aria-hidden="true"><span>Le jour même</span><span>Le 14e jour</span></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="passage" style="--de: #0a6b60; --vers: #d9e9e3" data-encre aria-hidden="true"></div>
+
+<div class="livre simple"><div class="chapitres">
+<section class="chapitre clair" data-encre="noire">
+  <div class="ecrire">
+    <!-- L'adresse qui reçoit ce formulaire se règle dans reglages.js, champ « retractation ».
+         Les champs qui commencent par « _ » sont pour FormSubmit : objet du message, accusé automatique, mise en page. -->
+    <form class="formulaire" id="formulaire" method="post">
+      <h2>Renoncer au contrat ici</h2>
+      <label class="champ">Ton nom <input name="nom" autocomplete="name" required></label>
+      <label class="champ">Ton e-mail <small>L’accusé de réception arrive à cette adresse.</small> <input type="email" name="email" autocomplete="email" required></label>
+      <label class="champ">Ton achat <small>Le numéro de commande, ou la date.</small> <input name="achat" autocomplete="off" required></label>
+      <input type="hidden" name="demande" value="Je renonce au contrat et je demande mon remboursement.">
+      <input type="hidden" name="envoyee_le">
+      <input type="hidden" name="_subject" value="Rétractation, Nether">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Ta demande de rétractation est bien reçue. En voici la copie, avec sa date et son heure. Ton argent te revient en entier, sous 14 jours au plus tard.">
+      <div class="pile envoyer">
+        <button class="bougie noire" type="submit">Confirmer la rétractation</button>
+        <p id="etat" role="alert"></p>
+      </div>
+      <p class="petit">Ces trois informations servent seulement à traiter ta demande.</p>
+    </form>
+
+    <div class="lettre" id="lettre">
+      <p class="grand">Ta lettre s’écrit ici</p>
+      <p id="demande">Je renonce au contrat et je demande mon remboursement.</p>
+      <dl>
+        <div><dt>Nom</dt><dd data-de="nom" data-vide="ton nom"></dd></div>
+        <div><dt>E-mail</dt><dd data-de="email" data-vide="ton adresse"></dd></div>
+        <div><dt>Achat</dt><dd data-de="achat" data-vide="son numéro, ou sa date"></dd></div>
+        <div><dt>Le</dt><dd id="date" data-vide="la date du jour"></dd></div>
+      </dl>
+      <div class="pile"><p class="petit">C’est tout ce que je reçois. Tu peux aussi me l’envoyer en message.</p>
+          <p><button class="bougie noire petite" type="button" id="copier">Copier la lettre</button></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapitre clair" data-encre="noire">
+  <h2>Ce qui se passe ensuite</h2>
+  <ol class="ensuite">
+    <li><b>Tu reçois un accusé</b>Une copie de ta demande, avec la date et l’heure. <span class="colle">Garde-la.</span></li>
+    <li><b>Je te rends ton argent</b>La somme entière, sur le moyen de paiement que tu as utilisé, 14&nbsp;jours au plus tard après ta demande.</li>
+    <li><b>Tu effaces Nether</b>La licence s’arrête avec le remboursement.</li>
+  </ol>
+</section>
+
+<section class="chapitre clair fin-page" data-encre="noire">
+  <div class="trois-notes">
+    <div class="pile"><h3>Comment compter les 14&nbsp;jours</h3>
+      <p>Le jour de l’achat ne compte pas. Si le dernier tombe un samedi, un dimanche ou un jour férié, tu as jusqu’au jour ouvrable suivant.</p>
+      <p>Tes droits en détail, sur le site officiel&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10485">le droit de rétractation pour un achat à distance</a>.</p></div>
+    <div class="pile"><h3>Tu préfères m’écrire&nbsp;?</h3>
+      <p>Un message clair suffit&nbsp;: ton nom, la date de l’achat, et «&nbsp;je renonce à mon achat&nbsp;». <span class="colle">Écris-moi</span> à <a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a>.</p></div>
+    <div class="pile"><h3>Les 14&nbsp;jours sont passés&nbsp;?</h3>
+      <p>Si le bot ne correspond pas à ce que le site annonce, la <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11094">garantie légale de conformité</a> te couvre pendant deux ans. Je le corrige, ou je te rembourse.</p></div>
+  </div>
+</section>
+</div></div>
+</main>
+
+<div class="passage" style="--de: #d9e9e3; --vers: #000000" data-encre aria-hidden="true"></div>
+<nav popover id="pages" class="pages" aria-label="Les pages du site">
+  <p><b class="grand">Nether</b> <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span> <button type="button" popovertarget="pages" popovertargetaction="hide">Fermer</button></p>
+  <a class="nuit" href="sous-la-surface.html"><b>Sa méthode</b><span>Comment il choisit, ce qu’il mise, quand il coupe</span></a>
+  <a class="midi clair" href="gains-et-pertes.html"><b>Gains et pertes</b><span>Ses résultats, année par année, trade par trade</span></a>
+  <a class="soir" href="live.html"><b>Le live</b><span>Le voir trader, et payer moins cher</span></a>
+  <a class="brume clair" href="appli.html"><b>L’appli</b><span>Ses positions et ses décisions, en direct sur ton PC</span></a>
+</nav>
+
+<footer class="pied"><div class="large">
+  <div class="pile">
+    <p>Les rendements affichés viennent de tests rejoués sur les prix passés, frais compris. Ils ne préjugent pas des résultats futurs. Les contrats perpétuels sont des produits à risque&nbsp;: tu peux perdre tout ton capital.</p>
+    <p>C’est un logiciel que tu fais tourner <span class="colle">toi-même.</span> Je ne gère l’argent de personne et je ne te dis pas quoi acheter. Situation des plateformes vérifiée le 21&nbsp;décembre 2026.</p>
+  </div>
+  <ul>
+    <li><a href="sous-la-surface.html">Sa méthode</a></li>
+    <li><a href="gains-et-pertes.html">Gains et pertes</a></li>
+    <li><a href="live.html">Le live</a></li>
+    <li><a href="appli.html">L’appli</a></li>
+    <li><a href="installation.html">Guide d’installation</a></li>
+    <li><a href="remboursement.html" aria-current="page">Remboursement</a></li>
+    <li><a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a></li>
+    <li><a href="remboursement.html#formulaire">Renoncer au contrat ici</a></li>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="mentions-legales.html#vente">Conditions de vente</a></li>
+  </ul>
+</div></footer>
+<script src="reglages.js"></script>
+<script src="commun.js"></script>
+<script src="mer.js"></script>
+<script src="scenes.js"></script>
+<script src="remboursement.js"></script>
+</body>
+</html>

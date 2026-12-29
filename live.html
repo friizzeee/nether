@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le live de Nether, le bot trade devant toi</title>
+<meta name="description" content="Nether trade à l’écran et je commente tout, pertes comprises. C’est gratuit. Et toutes les 5 semaines, il est à 72 $ pendant le direct.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="En direct, il ne cache rien. Le bot Nether trade à l’écran.">
+<meta name="theme-color" content="#0a222a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a222a' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M22 30h20v34H22z'/%3E%3Cpath fill='%23ff9a29' d='M33 3c1 7 8 11 8 19a9 9 0 0 1-18 0c0-8 7-11 10-19Z'/%3E%3Cpath fill='%23ffedb3' d='M32 14c.5 4 4 6 4 10a4 5 0 0 1-8 0c0-4 3-6 4-10Z'/%3E%3C/svg%3E">
+<link rel="preload" href="nether.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="parties.css">
+<script>{ const d = document.documentElement; d.className = "js" + (self.WebGL2RenderingContext ? " mer-ok" : ""); try { if (sessionStorage.ciel) { d.style.setProperty("--depart", sessionStorage.ciel); d.classList.add("arrive"); sessionStorage.removeItem("ciel"); } } catch {} addEventListener("pagereveal", e => e.viewTransition && d.classList.remove("arrive")); }</script>
+</head>
+<body class="soir">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
+  <nav class="menu" aria-label="Menu">
+    <a class="marque" href="index.html" aria-label="Nether, accueil">Nether</a>
+    <a class="page" href="sous-la-surface.html">Sa méthode</a>
+    <a class="page" href="gains-et-pertes.html">Gains et pertes</a>
+    <a class="page" href="live.html" aria-current="page">Le live</a>
+    <a class="page" href="appli.html">L’appli</a>
+    <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span>
+    <a class="bougie petite" data-achat href="index.html#acheter">Acheter, <span data-prix>90&nbsp;$</span></a>
+    <button class="ouvre" type="button" popovertarget="pages">Menu</button>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="soir" data-encre="blanche" aria-labelledby="titre">
+  <div class="scene" id="soiree">
+    <div class="large tete-scene"><h1 id="titre">En direct, il&nbsp;ne&nbsp;cache&nbsp;rien</h1>
+      <div class="pile"><p>Il tourne à l’écran et je te raconte tout&nbsp;: ce qu’il achète, ce qu’il coupe, ce qu’il vient de perdre. Pose la question qui fâche, j’y réponds en premier.</p>
+        <p><a class="bougie" data-live href="#remise">Regarder en direct, gratuit</a></p></div></div>
+    <div class="plateau"></div>
+    <div class="large pied-scene"><ul class="ordres" id="ordres">
+      <li data-mise="170"><b>BCH</b> <span><i>acheté </i>170&nbsp;$</span> <span><i>sur Binance</i></span></li>
+      <li data-mise="140"><b>DOT</b> <span><i>acheté </i>140&nbsp;$</span> <span><i>sur OKX</i></span></li>
+      <li data-mise="-134"><b>BTC</b> <span>134&nbsp;$<i> sur sa chute</i></span> <span><i>sur Binance</i></span></li>
+      <li data-mise="-166"><b>BTC</b> <span>166&nbsp;$<i> sur sa chute</i></span> <span><i>sur OKX</i></span></li>
+      <li data-mise="-160"><b>LINK</b> <span>160&nbsp;$<i> sur sa chute</i></span> <span><i>sur OKX</i></span></li>
+      <li data-mise="-119"><b>PUMP</b> <span>119&nbsp;$<i> sur sa chute</i></span> <span><i>sur Hyperliquid</i></span></li>
+      <li data-mise="-51"><b>PONS</b> <span>51&nbsp;$<i> sur sa chute</i></span> <span><i>sur Hyperliquid</i></span></li>
+    </ul>
+    <p class="petit">Ses décisions d’un soir, le 21&nbsp;décembre 2026, pour 10&nbsp;000&nbsp;$ par plateforme.</p></div>
+  </div>
+</section>
+
+<div class="corps soir" data-encre="blanche">
+<section class="large partie">
+  <div class="pile"><h2 id="prochaine">Il décide toutes les 4&nbsp;heures</h2><p id="prochaine-dit"></p></div>
+  <p>Quand il a des ordres à passer, ils s’affichent quelques minutes plus tard. Dans son test, c’était 94&nbsp;soirs de semaine sur 100. Le reste du temps, il regarde et il attend, et moi je réponds.</p>
+</section>
+<section class="large partie" id="remise">
+  <h2>Toutes les 5&nbsp;semaines, −20&nbsp;% en direct</h2>
+  <div class="pile"><p>72&nbsp;$ tant que je suis en live. Je coupe, il repasse à 90&nbsp;$. Le code s’affiche à l’écran et je ne le prolonge jamais. <span id="promo">La date du prochain est annoncée sur la chaîne.</span></p>
+    <p>90&nbsp;$ te manqueraient à la fin du mois&nbsp;? N’achète pas. Regarde-le trader, c’est gratuit et rien ne presse.</p></div>
+</section>
+<section class="large partie intro-jour">
+  <div class="pile"><h2>Une journée entière, heure par&nbsp;heure</h2>
+    <p class="vue">Une bougie, c’est une position. Blanche, il a acheté. Noire, sous l’eau, il mise sur la chute. Plus elle est grande, plus il y a d’argent dessus. Une flamme&nbsp;: il vient de l’ouvrir. De la fumée&nbsp;: il la ferme en perte. Je lui ai prêté la parole, les chiffres sont à lui.</p></div>
+  <fieldset class="choix"><legend class="cache">Choisis une journée</legend>
+    <label><input type="radio" name="journee" value="0" checked><b>Sa meilleure</b><small>+262&nbsp;$, le 10&nbsp;octobre 2025</small></label>
+    <label><input type="radio" name="journee" value="1"><b>Sa pire</b><small>−139&nbsp;$, le 23&nbsp;septembre 2026</small></label>
+    <label><input type="radio" name="journee" value="2"><b>La plus banale</b><small>+3&nbsp;$, le 4&nbsp;novembre 2025</small></label>
+  </fieldset>
+</section>
+<div class="scene encadree" id="journee" data-encre="blanche">
+  <div class="large tableau">
+    <p class="pancarte compte"><small>À <span id="heure-lue">minuit</span>, sur 10&nbsp;000&nbsp;$</small><b class="chiffre" id="compte">10&nbsp;000&nbsp;$</b><small>Ses achats <span class="chiffre" id="achats">0&nbsp;$</span></small><small>Ses paris sur la chute <span class="chiffre" id="paris">0&nbsp;$</span></small></p>
+    <div class="place"><div class="pancarte dit-il" aria-live="polite"><p id="phrase"></p><small id="gestes"></small></div></div>
+  </div>
+  <div class="plateau"></div>
+  <div class="large commande-jour"><button class="bougie" type="button" id="lancer">Lancer la journée</button>
+    <div class="commande"><label class="cache" for="heure">Avancer dans la journée</label><input class="fil" id="heure" type="range" min="0" max="6" step="1" value="0"><p class="bornes" aria-hidden="true"><span>Minuit</span><span>Midi</span><span>Minuit</span></p></div></div>
+</div>
+<p class="large petit sous-jour">Sur 699 journées de test, il en a gagné 343. Profil Standard, prix de Binance, frais compris, montants arrondis au dollar, <button class="mot" type="button" popovertarget="mot-utc">heures UTC</button>. Le test suppose que chaque stop part presque au prix prévu.</p>
+</div>
+<div class="passage" style="--de: #08222a; --vers: #d3d7d6" data-encre aria-hidden="true"></div>
+<a class="porte scene brume clair" id="porte" href="appli.html" data-encre>
+  <span class="large"><b>L’appli</b> <span>Ses positions et ses décisions, en direct sur ton PC</span></span>
+  <span class="plateau"><img class="vitre" src="appli-direct-petit.webp" srcset="appli-direct-petit.webp 1280w, appli-direct.webp 2560w" sizes="(max-width: 760px) 92vw, 900px" width="1280" height="720" loading="lazy" alt="L’appli de Nether dans un navigateur&nbsp;: à gauche, ses 41&nbsp;positions&nbsp;; au milieu, le graphique de PUMP et son prix d’achat&nbsp;; à droite, la raison du trade."></span>
+</a>
+</main>
+
+<div id="mots">
+  <div popover id="mot-utc" class="definition"><b>L’heure UTC</b>L’heure de référence des marchés&nbsp;: une heure de moins qu’à Paris l’hiver, deux de moins l’été. 20&nbsp;h UTC, c’est 21&nbsp;h chez toi l’hiver.</div>
+</div>
+<nav popover id="pages" class="pages" aria-label="Les pages du site">
+  <p><b class="grand">Nether</b> <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span> <button type="button" popovertarget="pages" popovertargetaction="hide">Fermer</button></p>
+  <a class="nuit" href="sous-la-surface.html"><b>Sa méthode</b><span>Comment il choisit, ce qu’il mise, quand il coupe</span></a>
+  <a class="midi clair" href="gains-et-pertes.html"><b>Gains et pertes</b><span>Ses résultats, année par année, trade par trade</span></a>
+  <a class="soir" href="live.html" aria-current="page"><b>Le live</b><span>Le voir trader, et payer moins cher</span></a>
+  <a class="brume clair" href="appli.html"><b>L’appli</b><span>Ses positions et ses décisions, en direct sur ton PC</span></a>
+</nav>
+
+<footer class="pied"><div class="large">
+  <div class="pile">
+    <p>Les rendements affichés viennent de tests rejoués sur les prix passés, frais compris. Ils ne préjugent pas des résultats futurs. Les contrats perpétuels sont des produits à risque&nbsp;: tu peux perdre tout ton capital.</p>
+    <p>C’est un logiciel que tu fais tourner <span class="colle">toi-même.</span> Je ne gère l’argent de personne et je ne te dis pas quoi acheter. Situation des plateformes vérifiée le 21&nbsp;décembre 2026.</p>
+  </div>
+  <ul>
+    <li><a href="sous-la-surface.html">Sa méthode</a></li>
+    <li><a href="gains-et-pertes.html">Gains et pertes</a></li>
+    <li><a href="live.html" aria-current="page">Le live</a></li>
+    <li><a href="appli.html">L’appli</a></li>
+    <li><a href="installation.html">Guide d’installation</a></li>
+    <li><a href="remboursement.html">Remboursement</a></li>
+    <li><a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a></li>
+    <li><a href="remboursement.html#formulaire">Renoncer au contrat ici</a></li>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="mentions-legales.html#vente">Conditions de vente</a></li>
+  </ul>
+</div></footer>
+
+<script src="reglages.js"></script>
+<script src="commun.js"></script>
+<script src="mer.js"></script>
+<script src="scenes.js"></script>
+<script src="live.js"></script>
+<script src="journee.js"></script>
+</body>
+</html>

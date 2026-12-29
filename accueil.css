@@ -1,0 +1,83 @@
+/* L'accueil, un seul plan. .toile : la mer, collée à l'écran du début à la fin. .acte : un moment, assez haut pour qu'on ait le temps de le regarder (--tient).
+   .plan : ce qui est écrit, posé devant la mer. Pendant un passage (--passe, en écrans), les deux textes sont collés au même endroit : l'un s'efface, l'autre arrive, et rien ne défile par-dessus la scène. Sur un écran trop bas pour un acte entier (--fixe: 0, un téléphone couché), les textes défilent devant une mer assombrie (--voile), puis la scène reste seule à l'écran, avec ses chiffres.
+   Une seule mise en page pour tous : le titre en haut à gauche, l'explication à sa droite, la scène dessous, la légende au pied. Seuls le premier et le dernier acte l'inversent, et ils se répondent : le nom, puis le prix, debout sur l'eau.
+   .couche : les chiffres, ils suivent les bougies et pas le texte. */
+.film { position: relative; background: var(--m); --passe: .7; --fixe: 1; --H: max(100svh, 38rem); --colle: min(0px, 100svh - var(--H)); }
+.toile { overflow: clip; } .toile > .mer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } .couche { position: absolute; inset: 0; pointer-events: none; }
+.mer-ok .toile { position: sticky; top: var(--colle); height: var(--H); isolation: isolate; background: linear-gradient(#0000 90%, var(--m)), linear-gradient(var(--z) 16%, var(--h) 40%, var(--b) 57%, var(--r) 63% 64%, color-mix(in srgb, var(--b) 60%, var(--m)) 70%, var(--m) 88%); } /* le ciel au repos, le temps que la carte graphique se réveille */
+.acte { color: var(--e); --ruban: var(--z) .45 var(--apres, var(--z)) 1; }
+.mer-ok .acte { position: relative; --bouts: 2; height: calc(var(--H) * (1 + var(--tient, 1) + var(--bouts) * var(--passe) * var(--fixe))); margin-top: calc(-1 * var(--H) * (1 + var(--passe) * (2 * var(--fixe) - 1))); scroll-margin-top: calc(-5.5rem - var(--passe) * var(--fixe) * var(--H)); pointer-events: none; } .mer-ok .acte:last-child { --bouts: 1; } .mer-ok .toile + .acte { --bouts: 1; margin-top: calc(-1 * var(--H)); scroll-margin-top: 0; }
+.mer-ok .acte + .acte .plan { opacity: 0; } /* accueil.js prend la main dès la première image */
+.plan { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 1rem; padding-block: clamp(5.4rem, 12svh, 7rem) min(2rem, 3.4svh); } .plan > * { min-width: 0; }
+.mer-ok .plan { position: sticky; top: var(--colle); height: var(--H); pointer-events: auto; will-change: opacity; } .mer-ok .plan.loin { pointer-events: none; }
+.plateau { grid-row: 2; }
+.acte h2 { font-size: min(clamp(2.1rem, .9rem + 3.3vw, 4.2rem), max(7.4svh, 2.1rem)); line-height: 1.02; letter-spacing: -.024em; } .acte h3 { font-size: clamp(1.25rem, 1rem + .75vw, 1.75rem); line-height: 1.14; margin-bottom: .3rem; } .acte p { font-size: 1.1875rem; line-height: 1.5; } .acte .petit, .acte small, .acte .note { font-size: 1rem; line-height: 1.45; }
+.ouvre-acte { display: grid; grid-template-columns: 1.75fr 1fr; gap: 1.2rem clamp(2rem, 6vw, 6rem); align-items: start; } .ouvre-acte > .pile { gap: .3rem; padding-top: .45rem; } .ouvre-acte .bougie { margin-top: .9rem; }
+.note { max-width: none; }
+
+/* Le premier et le dernier acte se répondent : le nom, puis le prix, debout sur l'eau (.nom, dans scenes.css) */
+#haut { --tient: .15; } #acheter { --tient: .15; } :is(#haut, #acheter) .plan { grid-template-rows: minmax(0, 1fr) auto; } :is(#haut, #acheter) .plateau { grid-row: 1; padding-bottom: clamp(2.4rem, 9svh, 5.4rem); }
+.promesse { display: grid; grid-template-columns: auto minmax(0, 23rem); justify-content: space-between; align-items: end; gap: 1.2rem clamp(2rem, 5vw, 5rem); padding-right: 8%; } /* à droite, le reflet de la bougie */ .promesse .pile { gap: .9rem; }
+.promesse :is(h1, h2) { font-size: min((77.8vw - 23rem) / 12.1, 7.8svh, 4.2rem); line-height: 1.03; letter-spacing: -.026em; max-width: none; white-space: nowrap; } .promesse :is(h1, h2) span { display: block; } /* 12.1 : la plus longue ligne, pour un corps de 1. Deux lignes, jamais trois */ .promesse s { opacity: .8; }
+
+/* L'appli : un écran de PC sort de l'eau, et on passe à travers */
+#appli { --tient: .75; }
+
+/* Le classement : chaque camp prend la moitié de l'écran, et la place que ses bougies laissent. --eau : la ligne d'eau, la même que dans accueil.js. */
+#classement { --tient: 1.05; --b: #38417a; --r: #5e689f; } .bouts p { text-wrap: balance; } .bouts { display: grid; grid-template: 1fr 1fr / 46fr 8fr 46fr; } .bouts > div:first-child { grid-area: 2 / 1; align-self: start; padding-top: clamp(1.2rem, 3.4svh, 2rem); } .bouts > div:last-child { grid-area: 1 / 3; align-self: end; padding-bottom: clamp(1rem, 2.6svh, 1.5rem); } .mer-ok .bouts > div { opacity: 0; transition: opacity var(--normal); } .mer-ok .bouts > div.la { opacity: 1; }
+#classement .plan, #trades .plan, #fonte .plan { touch-action: pan-y; }
+
+/* Un trade gagné, un trade perdu : chaque texte commence sous la première bougie du sien (13 et 22 bougies, 3 de vide). */
+#trades { --tient: 1.05; --z: #1c2a3f; --h: #3d536e; --b: #a98a82; --r: #f0b67c; --m: #16293a; } .paire { display: grid; grid-template-columns: 13fr 22fr; column-gap: calc(100% * 3 / 38); } .paire p { max-width: 27em; } .mer-ok .paire .perd { opacity: 0; transition: opacity var(--normal); } .mer-ok .paire .perd.la { opacity: 1; }
+
+/* L'orage, deux actes de suite : tout fond, puis la seule bougie qui reste. Plus sombre que celui des autres pages, on y écrit partout. */
+:is(#fonte, #coupe) { --h: #402b36; --b: #703b42; --r: #da805d; } #fonte { --tient: .85; }
+#coupe { --tient: .85; } #coupe .plan { grid-template-rows: 1fr; } #coupe .plan > .large { grid-area: 1 / 1; display: grid; align-content: start; gap: 1.1rem; } #coupe .plan > .large > * { max-width: min(27em, 46%); } #coupe h2 { max-width: 50% !important; } #coupe .plateau { grid-area: 1 / 1; align-self: stretch; pointer-events: none; }
+.mer-ok #rallumer:not(.la) { visibility: hidden; } .mer-ok #rallumer { opacity: 0; transition: opacity var(--normal); } .mer-ok #rallumer.la { opacity: 1; } html:not(.mer-ok) #rallumer { display: none; }
+
+/* Le direct : ses bougies montent jusque sous le titre, à côté du texte */
+#live { --tient: .25; } #live .note { margin-top: .9rem; } @media (min-width: 1021px) { #live .plateau { grid-row: 1 / 3; margin-top: 5.4rem; pointer-events: none; } #live .ouvre-acte { grid-row: 1; } #live .plan > :last-child { grid-row: 3; } }
+
+/* Les chiffres d'une scène sont écrits dans le ciel, sans fond. Un trait fin les relie à leur bougie. Un fond sombre pour ceux qui passent devant un ciel clair (.fond) ou devant d'autres bougies (.montre). */
+.film .pancarte { background: none; padding: 0; text-align: center; text-shadow: 0 1px 1rem rgb(4 14 20 / .55); } .film .pancarte::before { width: 1px; background: #fff; opacity: .6; }
+.film .suit .pancarte { padding-bottom: .35rem; font-size: 1.125rem; } .film .suit .pancarte b { font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.8rem); line-height: 1; letter-spacing: -.02em; } .film .suit .pancarte small { color: #fff; } .film .suit.dessous:not(.fond, .montre) .pancarte { padding: .45rem 0 0; }
+.film :is(.montre, .fond) .pancarte { padding: .5rem .85rem .6rem; background: rgb(4 17 23 / .9); border-radius: .6rem; text-shadow: none; font-size: 1.0625rem; } .film .montre .pancarte b { font-size: 1.4em; } .film .suit.montre .pancarte small { color: #c9d6d8; }
+.film .seuil { height: 1px; background: rgb(255 255 255 / .6); } .film .seuil .pancarte { text-shadow: 0 0 .55rem rgb(4 14 20 / .8), 0 1px 1rem rgb(4 14 20 / .55); } .film .seuil.surface { background: none; } .film .seuil.surface .pancarte { top: 1.7rem; } .film .seuil.milieu .pancarte { left: 58%; } .film .seuil.bout .pancarte { top: auto; bottom: .3rem; } .film .seuil i { font-style: normal; }
+
+/* Sous l'eau : ce qu'on reçoit. Plus on descend, plus c'est noir, jusqu'au bas de page. */
+.sous-leau { --ruban: var(--m) 0 #05171d .45 #000000 1; background: linear-gradient(var(--m), #05171d 45%, #000); color: var(--e); overflow: clip; } .sous-leau h2 { font-size: clamp(2.1rem, .9rem + 2.9vw, 3.8rem); letter-spacing: -.022em; }
+.sous-leau > section { padding-block: clamp(3.5rem, 11vh, 7rem) 0; } .sous-leau .tete-scene { padding-block: 0 clamp(1.8rem, 5vh, 3rem); } .sous-leau h3 { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.9rem); }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.4rem, 7vh, 4.2rem) clamp(2rem, 6vw, 6rem); align-items: start; } .savoir h2 { margin-bottom: clamp(1.8rem, 5vh, 3rem); } .questions { padding-bottom: clamp(5rem, 14vh, 8rem) !important; }
+.lancer { display: grid; grid-template-columns: 5fr 7fr; gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: center; } .lancer > * { min-width: 0; }
+
+/* Ce qu'il reçoit : le dossier comme il le verra dans Windows */
+.explorateur { font-size: 1.0625rem; } .explorateur dl { max-width: none; padding: .2rem .6rem .7rem; } .explorateur dl > div { display: grid; grid-template-columns: minmax(13rem, 3fr) 8fr; gap: .1rem 1.5rem; align-items: baseline; padding: .62rem .8rem; border-radius: .3rem; } .explorateur dl > div:hover { background: #e6f1fa; }
+.explorateur dt { position: relative; padding-left: 2.1rem; font-weight: 600; } .explorateur dt::before { content: ""; position: absolute; left: 0; top: .06rem; width: 1.4rem; height: 1.4rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' stroke='%23808a91' stroke-width='1.4' d='M5 2.700h9.500l4.800 4.800v13.800H5z'/%3E%3Cpath fill='none' stroke='%23808a91' stroke-width='1.400' d='M14.300 2.900v4.800h4.800M8 12h8M8 15.500h8'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+.explorateur .dossier dt::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23dc9b17' d='M2 5.500C2 4.700 2.700 4 3.500 4h5.300l2.200 2.500h9.500c.8 0 1.500.700 1.500 1.500V10H2z'/%3E%3Cpath fill='%23ffce4b' d='M2 9h20v9.500c0 .800-.7 1.500-1.500 1.500h-17c-.8 0-1.500-.7-1.500-1.500z'/%3E%3C/svg%3E"); }
+.explorateur dd { color: var(--d); max-width: 46em; } .win-adresse i { width: .45rem; height: .45rem; border: solid #6b7277; border-width: 1.6px 1.6px 0 0; rotate: 45deg; }
+.invite { display: grid; gap: .75rem; } .invite kbd { font: inherit; color: #b9bcbe; } .invite code { font: inherit; font-weight: 700; } .invite small { display: block; font: 400 .9375rem/1.5 Texte, Repli, sans-serif; color: #ffd48a; } .invite li.attend small { opacity: 0; } .invite .reste { opacity: 0; }
+
+/* Sans carte graphique, ou sans JavaScript : les actes se suivent, chaque ciel finit dans la couleur du suivant. */
+html:not(.mer-ok) .toile { display: none; } html:not(.mer-ok) .plan { padding-block: 7rem; row-gap: 2rem; } html:not(.mer-ok) :is(.plan, .plan > .large, .bouts > div, .perd, .nom) { opacity: 1 !important; transform: none !important; pointer-events: auto !important; } /* la carte graphique lâche après coup : ce que le film avait effacé revient */
+html:not(.mer-ok) .acte { background: linear-gradient(var(--ok), var(--z), var(--z) 45%, var(--apres, var(--z))); }
+html:not(.mer-ok) :is(#haut, #acheter) { background: linear-gradient(var(--ok), var(--z), var(--z) 12%, var(--h) 55%, var(--z) 84%, var(--apres, var(--m))); } html:not(.mer-ok) #appli { --apres: #0c1128; } html:not(.mer-ok) #classement { --apres: #1c2a3f; } html:not(.mer-ok) :is(#trades, #fonte) { --apres: #2a1e28; } html:not(.mer-ok) #coupe { --apres: #0a222a; }
+html:not(.mer-ok) .acte .plateau:not(:has(.nom, .vitre, h3)), html:not(.mer-ok) #classement .note .souris, html:not(.mer-ok) #classement .note .doigt { display: none; } html:not(.mer-ok) .acte .plateau:has(h3) { display: grid; } html:not(.mer-ok) .bouts { grid-template: auto / 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); } html:not(.mer-ok) .bouts > div { grid-area: auto !important; padding: 0 !important; align-self: start !important; }
+
+@media (max-width: 1020px) { .ouvre-acte, .lancer { grid-template-columns: minmax(0, 1fr); } .ouvre-acte > .pile { padding-top: 0; } .promesse { grid-template-columns: minmax(0, 1fr); padding-right: 0; } .promesse :is(h1, h2) { font-size: min(7.3vw, 7.8svh, 4.2rem); } }
+@media (max-width: 760px) {
+  .plan { padding-block: 5rem 1.2rem; row-gap: .6rem; } .acte h2 { font-size: clamp(2rem, 9.2vw, 2.7rem); } .acte p { font-size: 1.0625rem; line-height: 1.42; }
+  .promesse { gap: .9rem; } .promesse .pile { gap: .8rem; } .promesse h2 { font-size: min(9vw, 6svh, 3.6rem) !important; } .promesse .petit { line-height: 1.35; }
+  .bouts { grid-template-columns: 47fr 6fr 47fr; } .bouts > div:first-child { padding-top: .8rem; } #classement h2 { font-size: 7.3vw; } .acte h3 { font-size: 1.1875rem; margin-bottom: .15rem; } .bouts p { font-size: .9375rem; line-height: 1.35; }
+  .paire { grid-template-columns: minmax(0, 1fr); } .paire p { font-size: 1rem; line-height: 1.38; } .mer-ok .paire > div { grid-area: 1 / 1; transition: opacity var(--normal); } .mer-ok .paire .gagne.cede { opacity: 0; pointer-events: none; } .mer-ok .paire .perd:not(.la) { pointer-events: none; }
+  #coupe .plan { grid-template-rows: auto minmax(0, 1fr); } #coupe .plateau { grid-area: 2 / 1; } #coupe .plan > .large { gap: .7rem; } #coupe .plan > .large > *, #coupe h2 { max-width: none !important; }
+  .grille { grid-template-columns: minmax(0, 1fr); } .questions .grille { gap: 0; } .questions .grille > div + div { border-top: 1px solid var(--trait); }
+  .explorateur dl { padding-inline: .1rem; } .explorateur dl > div { grid-template-columns: minmax(0, 1fr); padding-inline: .7rem; } .explorateur dd { padding-left: 2.1rem; font-size: 1rem; }
+  /* Un iPhone avec ses barres n'a que 660 px de haut : on serre le texte pour garder de la place aux bougies. */
+  .acte .note, .acte small, .acte .petit { font-size: .9375rem; line-height: 1.35; } .agir { gap: .4rem .8rem; } .film .suit .pancarte { font-size: 1rem; } .film .seuil .pancarte { font-size: .9375rem; } .film .seuil i { display: none; } .film .seuil.debout .pancarte { bottom: .5rem; }
+}
+@media (max-width: 760px) and (max-height: 720px) { .acte h2 { font-size: min(8.4vw, 2.3rem); } .ouvre-acte { gap: .5rem; } }
+@media (max-width: 760px) and (max-height: 640px) { .film { --H: max(100svh, 33.5rem); } .plan { padding-top: 4.5rem; row-gap: .4rem; } .acte p { font-size: 1rem; line-height: 1.38; } .ouvre-acte .bougie { margin-top: .4rem; } #coupe .plan > .large { gap: .5rem; } }
+/* Un portable à l'affichage agrandi : 1280 × 585. */
+@media (min-width: 761px) and (max-height: 37.9rem) { .film { --H: max(100svh, 30rem); } .plan { padding-block: 4.6rem 1rem; row-gap: .5rem; } .acte p { font-size: 1.0625rem; line-height: 1.42; } .acte .petit, .acte small, .acte .note { font-size: .9375rem; line-height: 1.35; } .ouvre-acte .bougie { margin-top: .4rem; } #coupe .plan > .large { gap: .6rem; } }
+@media (min-width: 761px) and (max-height: 29.9rem), (max-width: 760px) and (max-height: 33.4rem) { .film { --fixe: 0; --H: 38rem; } .toile::after { content: ""; position: absolute; inset: 0; background: rgb(5 20 27 / .55); opacity: var(--voile, 0); } .film .seuil i { display: none; } }
+@media (max-width: 380px), (max-width: 760px) and (max-height: 640px) { .bouts h3 { font-size: 1.0625rem; } .bouts p, #classement .note { font-size: .875rem; line-height: 1.3; } }

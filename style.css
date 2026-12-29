@@ -1,0 +1,142 @@
+/* Nether, les bougies. Ce que toutes les pages partagent : lettres, couleurs de l'heure, boutons, curseurs, pancartes, fenêtres.
+   Une heure = un ciel. --z zénith, --h haut, --b bas, --r horizon, --m la mer, --l la lumière qui tombe sur la cire. --e l'encre, --d l'encre douce, --n les grands chiffres.
+   Le feu reste dans les scènes, sur les positions qui se jouent. Dans les boutons, les curseurs et les textes, rien ne brûle. */
+@font-face { font-family: Nether; src: url(nether.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Texte; src: url(texte.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Repli; src: local("Arial"), local("Helvetica"), local("Roboto"); font-weight: 400; size-adjust: 104%; ascent-override: 96%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: Repli; src: local("Arial Bold"), local("Helvetica Bold"), local("Roboto Bold"); font-weight: 700; size-adjust: 94%; ascent-override: 106%; descent-override: 32%; line-gap-override: 0%; }
+@property --lueur { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+:root {
+  --feu: #ff9a29;
+  --bord: clamp(1.25rem, 5vw, 5rem); --vite: .18s; --normal: .42s; --pose: cubic-bezier(.16, 1, .3, 1); --trait: color-mix(in srgb, currentColor 24%, transparent);
+  --e: #fff; --d: #cfe0dd; --plein: #fff; --creux: #000; accent-color: var(--feu); scrollbar-color: var(--feu) #0a222a;
+}
+.soir { --z: #0a222a; --h: #2f6468; --b: #e2a378; --r: #f08a5b; --m: #08222a; --l: #cfcdc4; --e: #fff; --d: #cfe0dd; --n: #f5a277; }
+.nuit { --z: #0c1128; --h: #1c2450; --b: #46508a; --r: #7d86b8; --m: #080c1e; --l: #a9b3d6; --e: #fff; --d: #c5cbea; --n: #9ba7e2; }
+.aube { --z: #243548; --h: #51697e; --b: #d9bfa0; --r: #f8dd8c; --m: #1b303d; --l: #e4e2d8; --e: #fff; --d: #f3f7fa; --n: #f8dd8c; }
+.brume { --z: #d3d7d6; --h: #e3e0da; --b: #f4dccb; --r: #ffe8d2; --m: #aeb6b5; --l: #d8d6d1; --e: #000; --d: #3f4443; --n: #9c4419; }
+.midi { --z: #ffc423; --h: #ffd14b; --b: #ffe38f; --r: #fff4cd; --m: #0a6b60; --l: #dedbcb; --e: #000; --d: #473500; --n: #075349; }
+.orage { --z: #2a1e28; --h: #5a3842; --b: #cb6657; --r: #ff9a70; --m: #1a131a; --l: #c7bdb8; --e: #fff; --d: #ecd2cd; --n: #ff9a70; }
+[data-encre], .acte { color: var(--e); --ruban: initial; } /* --ruban : les couleurs qu'une bande fait passer derrière le menu, de haut en bas (commun.js) */
+.clair { --plein: #000; --creux: #fff; } /* --plein : ce qui est choisi ou à presser. Blanc sur les ciels sombres, noir sur les clairs. */
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: 5.5rem 2rem; background: #0a222a; }
+html.geste { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.55 Texte, Repli, sans-serif; color: var(--e); background: var(--z); overflow-x: clip; }
+h1, h2, h3, .grand { font-family: Nether, Repli, sans-serif; font-weight: 700; line-height: 1.06; letter-spacing: -.016em; word-spacing: .05em; text-wrap: balance; }
+h1 { font-size: min((100vw - 2 * var(--bord)) / 9.1, 5.5rem); line-height: 1; letter-spacing: -.02em; }
+h2 { font-size: var(--t, clamp(2rem, .7rem + 2.9vw, 3.75rem)); }
+h3 { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height: 1.12; letter-spacing: -.012em; }
+p, li, dd { text-wrap: pretty; } p, ul, ol, dl { max-width: 38em; }
+b, strong, th, dt { font-weight: 700; } small, .petit { font-size: 1rem; line-height: 1.5; } .gros { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.375rem); line-height: 1.45; }
+ul, ol { list-style: none; padding: 0; } img, canvas, svg { display: block; max-width: 100%; } [hidden] { display: none !important; }
+.colle { white-space: nowrap; } .chiffre:not(.grand), output, td, time { font-variant-numeric: tabular-nums; }
+::selection { background: var(--feu); color: #000; }
+:focus-visible { outline: 3px solid var(--feu); outline-offset: 4px; border-radius: 3px; }
+.clair :focus-visible, .clair:focus-visible { outline-color: #000; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saut { position: fixed; z-index: 50; left: 1rem; top: -6rem; padding: .8rem 1.2rem; background: #000; color: #fff; } .saut:focus { top: 1rem; }
+.large { width: min(100% - 2 * var(--bord), 84rem); margin-inline: auto; }
+.pile { display: grid; gap: 1rem; align-content: start; }
+@media (hover: none) { .souris { display: none; } } @media (hover: hover) { .doigt { display: none; } }
+
+/* Le menu : le nom, quatre pages, le prix. Celle où l'on se trouve est soulignée. */
+.tete { position: fixed; z-index: 20; inset: 0 0 auto; pointer-events: none; color: var(--et, #fff); transition: color var(--normal), translate var(--normal) var(--pose); } .tete.rentre:not(:focus-within) { translate: 0 -110%; }
+.tete.clair { --et: #000; } html:not(.js) .tete { position: absolute; } /* sans JavaScript, son encre ne suit plus le ciel : la barre reste en haut de page */
+.tete::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--ciel, #0000) 62%, #0000); }
+.menu { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); padding: 1.1rem max(var(--bord), 50vw - 42rem) .9rem; } .menu > * { pointer-events: auto; }
+.menu > a:not(.marque, .bougie) { min-height: 2.75rem; display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-decoration: none; } .menu > a:not(.marque, .bougie):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.marque { display: flex; align-items: baseline; padding-block: max(.6rem, (2.8rem - 1em) / 2); color: inherit; text-decoration: none; font: 700 1.6rem/1 Nether, Repli, sans-serif; letter-spacing: .01em; margin-right: auto; }
+.menu > a.page { padding-inline: .15rem; } .menu > a.page[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .42em; }
+.ouvre { display: none; align-items: center; min-height: 2.75rem; padding: .3rem .35rem .35rem .7rem; border: 0; background: none; color: inherit; font: 700 1.0625rem/1 Texte, Repli, sans-serif; cursor: pointer; }
+/* Twitch, Discord et l'e-mail : trois logos de la couleur du texte du menu. Au téléphone, ils sont dans la feuille du menu. */
+.reseaux { display: flex; } .reseaux a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: inherit; } .reseaux a::before { content: ""; width: 1.4rem; height: 1.4rem; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; forced-color-adjust: none; transition: transform var(--normal); } .reseaux a:hover::before { transform: scale(1.15); }
+.twitch { --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z'/%3E%3C/svg%3E"); }
+.discord { --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z'/%3E%3C/svg%3E"); }
+.mail { --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' d='M2 5h20v14H2zM2 6l10 8 10-8'/%3E%3C/svg%3E"); }
+@media (max-width: 1020px) { .menu > :is(a.page, .reseaux) { display: none !important; } .ouvre { display: inline-flex; } .menu { gap: .6rem; } }
+/* Au téléphone, les quatre pages, chacune sous son ciel. */
+.pages { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #08222a; color: #fff; } .pages:popover-open { position: fixed; display: grid; grid-template-rows: auto repeat(4, minmax(min-content, 1fr)); }
+.pages > p { display: flex; justify-content: space-between; align-items: center; max-width: none; padding: .8rem var(--bord) .7rem; } .pages > p .grand { font-size: 1.6rem; } .pages button { min-height: 2.75rem; padding: .3rem .2rem; border: 0; background: none; color: inherit; font: 700 1.0625rem/1 Texte, Repli, sans-serif; cursor: pointer; }
+.pages > a { display: grid; align-content: start; gap: .15rem; padding: clamp(.8rem, 2.4svh, 1.5rem) var(--bord) 2.4rem; color: var(--e); text-decoration: none; background: linear-gradient(var(--ok), var(--z) 40%, var(--h) 68%, var(--b) 90%, var(--r)); } .pages > a b { font: 700 clamp(1.7rem, 5svh, 2.4rem)/1.1 Nether, Repli, sans-serif; letter-spacing: -.02em; } .pages > a span { color: var(--d); line-height: 1.35; } .pages > a[aria-current] b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .16em; } .pages.muette > * > * { visibility: hidden; } /* on part : les mots d'abord, les quatre ciels se fondent ensuite */
+@media (prefers-reduced-motion: no-preference) { .pages:popover-open > a { animation: leve .5s calc(var(--i, 0) * 60ms) var(--pose) backwards; } .pages > a:nth-of-type(2) { --i: 1; } .pages > a:nth-of-type(3) { --i: 2; } .pages > a:nth-of-type(4) { --i: 3; } } @keyframes leve { from { opacity: 0; transform: translateY(2rem); } }
+
+/* D'une page à l'autre, l'ancienne se fond dans la nouvelle : son titre s'efface, le ciel change, le nouveau titre arrive (commun.js nomme celui qui part). Un navigateur qui ne sait pas faire commence la nouvelle sous le ciel de l'ancienne, qui s'efface. */
+@view-transition { navigation: auto; } ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .7s; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+h1 { view-transition-name: entre; } ::view-transition-group(sort) { animation-duration: .2s; } ::view-transition-group(entre) { animation-duration: .4s; animation-delay: .3s; }
+html.arrive::after { content: ""; position: fixed; inset: 0; z-index: 25; pointer-events: none; background: var(--depart); animation: ciel-part 1s .05s cubic-bezier(.45, 0, .2, 1) both; } @keyframes ciel-part { to { opacity: 0; visibility: hidden; } }
+html.part main { opacity: 0; transition: opacity .22s; }
+/* D'une partie à l'autre, un thème fond dans le suivant : une bande vide, de la couleur d'avant à celle d'après. --ok : les couleurs se mêlent comme pour l'œil. Un vieux navigateur s'en passe. */
+:root { --ok: in oklab; } @supports not (background: linear-gradient(in oklab, red, red)) { :root { --ok: to bottom; } }
+.passage { position: relative; height: clamp(11rem, 36vh, 21rem); background: linear-gradient(var(--ok), var(--de), var(--vers)); --ruban: var(--de) 0 var(--vers) 1; }
+
+/* Un bouton est un pain de cire, blanc sur les ciels sombres, noir sur les clairs. On s'approche, il se réchauffe. */
+.bougie { --lueur: 0%; display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-height: 3.5rem; padding: .7rem 1.6rem .75rem; border: 0; cursor: pointer; border-radius: .55rem;
+  font: 700 1.1875rem/1.15 Texte, Repli, sans-serif; text-align: center; text-decoration: none; color: #000;
+  background: radial-gradient(75% 140% at 50% 125%, #ffa73a, #ffd998 52%, #ffd99800 100%) 50% 100% / 100% var(--lueur) no-repeat, linear-gradient(#fff 55%, #e9e6e0); box-shadow: inset 0 1px 0 #fff, inset 0 -.2rem .28rem -.13rem rgb(110 84 58 / .42); transition: --lueur var(--normal) var(--pose), transform var(--vite) var(--pose); }
+.bougie:is(:hover, :focus-visible) { --lueur: 100%; } .bougie:active { transform: scale(.98); --lueur: 40%; }
+.bougie.noire { color: #fff; background: radial-gradient(75% 140% at 50% 125%, #c8650f, #7a3208 45%, #7a320800 100%) 50% 100% / 100% var(--lueur) no-repeat, linear-gradient(#2b2623, #000 45%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
+.bougie.petite { min-height: 2.75rem; padding: .4rem 1.1rem .45rem; font-size: 1.0625rem; }
+
+/* Un bouton et un lien côte à côte. */
+.agir { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.8rem; max-width: none; }
+@media (max-width: 430px) { .menu { gap: .3rem; } .menu .bougie { padding-inline: .8rem; font-size: 1rem; } .marque { font-size: 1.4rem; } } @media (max-width: 389px) { .bougie:not(.petite) { padding-inline: 1.1rem; } .marque { font-size: 1.3rem; } .menu .bougie { padding-inline: .7rem; } } @media (max-width: 349px) { .marque { font-size: 0; } }
+
+/* Un lien est souligné, le trait s'affirme quand on passe dessus. */
+.lien, main p a:not(.bougie), main li a:not(.bougie), main dd a, .pied a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); transition: text-decoration-color var(--vite); }
+:is(.lien, main p a:not(.bougie), main li a:not(.bougie), main dd a, .pied a):is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.lien { display: inline-block; padding-block: .75em; }
+
+/* Un curseur : un trait, et une bougie de graphique qu'on attrape. --p : le chemin fait. */
+.fil { appearance: none; color: inherit; display: block; width: 100%; height: 3.25rem; margin: 0; background: none; cursor: grab; --p: 0%; touch-action: pan-y; --rail: linear-gradient(90deg, currentColor var(--p), color-mix(in srgb, currentColor 32%, transparent) 0); } .fil:active { cursor: grabbing; }
+.fil::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: var(--rail); } .fil::-moz-range-track { height: 5px; border-radius: 5px; background: var(--rail); }
+.fil::-webkit-slider-thumb { appearance: none; width: 1.35rem; height: 2.5rem; margin-top: calc(2.5px - 1.25rem); border: 0; border-radius: .4rem; background: linear-gradient(90deg, #fff 45%, #d9d5cd); box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 .35rem .9rem rgb(0 0 0 / .3); transition: scale var(--vite) var(--pose); }
+.fil::-moz-range-thumb { width: 1.35rem; height: 2.5rem; border: 0; border-radius: .4rem; background: linear-gradient(90deg, #fff 45%, #d9d5cd); box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 .35rem .9rem rgb(0 0 0 / .3); }
+.fil:is(:hover, :active)::-webkit-slider-thumb { scale: 1.08; }
+.fil:focus-visible { outline-offset: -2px; }
+
+/* Un choix est une rangée de cartes, celle qui est pleine est choisie. */
+.choix { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .5rem; } .choix legend { padding: 0; margin-bottom: .5rem; font-weight: 600; }
+.choix label { position: relative; display: grid; align-content: center; gap: .1rem; min-height: 3.5rem; padding: .6rem 1.05rem .65rem; cursor: pointer; border-radius: .45rem; box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 38%, transparent); transition: background-color var(--vite), color var(--vite), box-shadow var(--vite); }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix label:hover { box-shadow: inset 0 0 0 2px currentColor; } .choix label:has(:checked) { background: var(--plein); color: var(--creux); --d: currentColor; }
+.choix label:has(:focus-visible) { outline: 3px solid var(--feu); outline-offset: 3px; } .clair .choix label:has(:focus-visible) { outline-color: #000; }
+.choix b { font-size: 1.125rem; line-height: 1.2; } .choix small { line-height: 1.3; color: var(--d); }
+
+/* Une question : le plus devient un moins. */
+details > summary { position: relative; list-style: none; cursor: pointer; min-height: 3.5rem; padding: .95rem 3rem .95rem 0; font-weight: 700; font-size: 1.1875rem; line-height: 1.4; } summary::-webkit-details-marker { display: none; }
+summary::before, summary::after { content: ""; position: absolute; right: .55rem; top: calc(.95rem + .7em - 1.5px); width: 1.15rem; height: 3px; border-radius: 3px; background: currentColor; transition: rotate var(--normal) var(--pose); } summary::after { rotate: 90deg; }
+details[open] > summary::after { rotate: 0deg; } summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+details > :not(summary) { margin: 0 0 1.5rem; } details + details { border-top: 1px solid var(--trait); }
+
+/* La pancarte noire, pendue à un fil. */
+.pancarte { --fil-l: 1.6rem; position: relative; display: inline-block; padding: .7rem 1rem .75rem; background: #000; color: #fff; font-size: 1.0625rem; line-height: 1.35; font-weight: 600; transform-origin: 50% calc(-1 * var(--fil-l)); }
+.pancarte::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: 100%; width: 2px; height: var(--fil-l); background: #000; }
+.pancarte b { display: block; font: 700 1.4em/1.12 Nether, Repli, sans-serif; letter-spacing: -.005em; } .pancarte small { display: block; font-weight: 400; color: #d8d8d8; }
+@keyframes balance { 0% { rotate: 0deg; } 18% { rotate: 3.2deg; } 40% { rotate: -2.2deg; } 62% { rotate: 1.3deg; } 82% { rotate: -.6deg; } 100% { rotate: 0deg; } }
+
+/* Un mot expliqué, sur sa pancarte. */
+.mot { font: inherit; font-weight: 700; color: inherit; text-align: inherit; border: 0; padding: 0 0 .1em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; cursor: help; }
+.definition { inset: auto 1rem 1rem; margin: 0 auto; width: min(24rem, 100vw - 2rem); padding: 1.1rem 1.3rem 1.2rem; border: 0; background: #000; color: #fff; font-size: 1.0625rem; line-height: 1.5; overflow: visible; }
+.definition b { display: block; font: 700 1.4rem/1.15 Nether, Repli, sans-serif; margin-bottom: .35rem; } .definition::before { content: ""; position: absolute; left: calc(var(--x, 50%) - 1px); bottom: 100%; width: 2px; height: 11px; background: #000; }
+.definition:popover-open { transform-origin: var(--x, 50%) -11px; animation: balance .9s ease-out; } .definition.dessus::before { bottom: auto; top: 100%; } .definition.dessus:popover-open { transform-origin: var(--x, 50%) calc(100% + 11px); }
+
+/* Une fenêtre de Windows, dessinée : ce que l'acheteur verra sur son écran. .nuitee : PowerShell. */
+.win { overflow: clip; isolation: isolate; border-radius: .6rem; background: #fff; color: #000; --e: #000; --d: #4b4f52; --trait: #dfe2e4; box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 1.6rem 2.8rem -1.4rem rgb(0 0 0 / .5); font-size: 1rem; line-height: 1.45; text-align: left; }
+.win-tete { display: flex; align-items: center; gap: .6rem; height: 2.5rem; padding-left: .9rem; background: #e8ebee; font-size: .9375rem; font-weight: 600; white-space: nowrap; max-width: none; }
+.win-tete::after { content: ""; flex: none; margin-left: auto; width: 7.6rem; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 40' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M14 20h11M56 15h10v10H56zM97 15l10 10M107 15 97 25'/%3E%3C/svg%3E") 100% 50% / contain no-repeat; }
+.win-adresse { display: flex; align-items: center; gap: .55rem; max-width: none; margin: .5rem .6rem; padding: .38rem .8rem; border-radius: .3rem; background: #f1f3f4; box-shadow: inset 0 0 0 1px #dfe2e4; font-size: .9375rem; overflow-wrap: anywhere; }
+.win.nuitee { background: #0c0c0c; color: #f2f2f2; --e: #f2f2f2; --d: #b9bcbe; --trait: #2c2c2c; } .win.nuitee .win-tete { background: #202225; color: #fff; } .win.nuitee .win-tete::after { filter: invert(1); }
+.invite { max-width: none; padding: 1rem 1.1rem 1.2rem; font: 400 .9375rem/1.65 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; } .invite b { font-weight: 700; color: #ffe9a8; }
+
+.table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1.0625rem; line-height: 1.4; } caption { text-align: left; padding-bottom: .8rem; }
+th, td { text-align: left; padding: .7rem 1.2rem .7rem 0; vertical-align: top; border-bottom: 1px solid var(--trait); } td + td, th + th, th + td { text-align: right; padding-right: 0; padding-left: 1rem; } .mots td + td { text-align: left; }
+
+/* Le bas de page */
+.pied { background: #000; color: #fff; --d: #c9c9c9; } .pied > div { display: grid; grid-template-columns: 1fr auto; gap: 2rem 5rem; padding-block: 3.5rem 4rem; font-size: 1rem; } .pied p { color: var(--d); } .pied li a { display: inline-block; padding-block: .7rem; }
+@media (max-width: 760px) { .pied > div { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; } html.geste { scroll-behavior: auto; } html.arrive::after { display: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@media print { .tete, .bougie, .pages { display: none; } body { color: #000; background: #fff; } }

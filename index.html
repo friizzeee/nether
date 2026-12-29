@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nether, le bot de trading qui montre aussi ses pertes, 90 $</title>
+<meta name="description" content="Toutes les 4 heures, Nether classe 60 cryptos sur ton PC. Il achète les 15 plus fortes, mise sur la chute des 15 plus faibles et t’affiche chaque ordre, pertes comprises.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nether, le bot qui achète ce qui monte et mise contre ce qui tombe.">
+<meta property="og:description" content="Il classe 60 cryptos toutes les 4 heures, sur ton PC. Tu vois chaque ordre, ses gains et ses pertes.">
+<meta name="theme-color" content="#0a222a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a222a' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M22 30h20v34H22z'/%3E%3Cpath fill='%23ff9a29' d='M33 3c1 7 8 11 8 19a9 9 0 0 1-18 0c0-8 7-11 10-19Z'/%3E%3Cpath fill='%23ffedb3' d='M32 14c.5 4 4 6 4 10a4 5 0 0 1-8 0c0-4 3-6 4-10Z'/%3E%3C/svg%3E">
+<link rel="preload" href="nether.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="parties.css">
+<link rel="stylesheet" href="accueil.css">
+<script>{ const d = document.documentElement; d.className = "js" + (self.WebGL2RenderingContext ? " mer-ok" : ""); try { if (sessionStorage.ciel) { d.style.setProperty("--depart", sessionStorage.ciel); d.classList.add("arrive"); sessionStorage.removeItem("ciel"); } } catch {} addEventListener("pagereveal", e => e.viewTransition && d.classList.remove("arrive")); }</script>
+</head>
+<body class="soir">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
+  <nav class="menu" aria-label="Menu">
+    <a class="marque" href="#haut" aria-label="Nether, haut de la page">Nether</a>
+    <a class="page" href="sous-la-surface.html">Sa méthode</a>
+    <a class="page" href="gains-et-pertes.html">Gains et pertes</a>
+    <a class="page" href="live.html">Le live</a>
+    <a class="page" href="appli.html">L’appli</a>
+    <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span>
+    <a class="bougie petite" data-achat href="#acheter">Acheter, <span data-prix>90&nbsp;$</span></a>
+    <button class="ouvre" type="button" popovertarget="pages">Menu</button>
+  </nav>
+</header>
+
+<main id="contenu">
+<div class="film" id="film" data-encre="blanche">
+<div class="toile soir" aria-hidden="true"></div>
+
+<section class="acte soir" id="haut" aria-labelledby="titre">
+  <div class="plan">
+    <div class="large plateau"><p class="nom" aria-hidden="true"><span>NETHER</span></p></div>
+    <div class="large promesse">
+      <h1 id="titre"><span>Il achète ce qui monte.</span> <span>Il mise contre ce qui tombe.</span></h1>
+      <div class="pile"><p>Nether est un bot de trading. Toutes les 4&nbsp;heures, il classe 60&nbsp;cryptos sur ton PC et il choisit son camp.</p>
+        <p><a class="bougie" data-achat href="#acheter">Acheter Nether, <span data-prix>90&nbsp;$</span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="acte soir" id="appli" aria-labelledby="titre-appli">
+  <div class="plan">
+    <div class="large ouvre-acte">
+      <h2 id="titre-appli">Chaque trade, avec sa&nbsp;raison.</h2>
+      <div class="pile"><p>Ce qu’il achète, ce qu’il coupe, ce qu’il gagne, ce qu’il perd&nbsp;: tu le suis en direct sur ton PC. L’appli est comprise dans les <span data-prix>90&nbsp;$</span>.</p>
+        <p><a class="lien" href="appli.html">Voir l’appli</a></p></div>
+    </div>
+    <div class="plateau"><img class="vitre" src="appli-direct-petit.webp" srcset="appli-direct-petit.webp 1280w, appli-direct.webp 2560w" sizes="(max-width: 760px) 92vw, 900px" width="1280" height="720" alt="L’appli de Nether dans un navigateur&nbsp;: à gauche, ses 41&nbsp;positions&nbsp;; au milieu, le graphique de PUMP et son prix d’achat&nbsp;; à droite, la raison du trade."></div>
+  </div>
+</section>
+
+<section class="acte nuit" id="classement" aria-labelledby="titre-classement">
+  <div class="plan">
+    <div class="large ouvre-acte">
+      <h2 id="titre-classement">Il classe 60&nbsp;cryptos. Le&nbsp;milieu&nbsp;ne l’intéresse&nbsp;pas.</h2>
+      <div class="pile"><p>De la plus forte à la plus faible, d’après leurs quatre dernières semaines de prix. Il ne garde que les deux bouts.</p>
+        <p><a class="lien" href="sous-la-surface.html">Voir sa méthode</a></p></div>
+    </div>
+    <div class="large plateau bouts">
+      <div><h3>Les 15 premières, il&nbsp;les&nbsp;achète</h3>
+        <p>XRP, août 2026&nbsp;: 286&nbsp;$ misés, 412&nbsp;$ deux jours plus tard.</p></div>
+      <div><h3>Les 15 dernières, il&nbsp;<button class="mot" type="button" popovertarget="mot-chute">mise sur leur chute</button></h3>
+        <p>Bitcoin, juin 2026&nbsp;: il&nbsp;perd 18&nbsp;%, Nether gagne 66&nbsp;$.</p></div>
+    </div>
+    <p class="large note"><span class="souris">Passe sur une bougie pour voir son nom. </span>Classement du 21&nbsp;décembre 2026, sur Binance. Trades rejoués sur les vrais prix, frais compris.</p>
+  </div>
+</section>
+
+<section class="acte aube" id="trades" aria-labelledby="titre-trades">
+  <div class="plan">
+    <div class="large ouvre-acte">
+      <h2 id="titre-trades">Il a raison, il encaisse. Il&nbsp;a&nbsp;tort, il&nbsp;coupe.</h2>
+      <div class="pile"><p>Sur 100&nbsp;trades, 44 finissent gagnants. Quand il gagne, il gagne plus que quand il perd&nbsp;: 11&nbsp;$ en moyenne, contre 8.</p>
+        <p><a class="lien" href="gains-et-pertes.html">Voir ses gains et ses pertes</a></p></div>
+    </div>
+    <div class="plateau"></div>
+    <div class="large paire">
+      <div class="gagne"><h3>XRP, août 2026</h3><p>286&nbsp;$ misés. L’objectif, fixé dès l’achat, est touché à +44&nbsp;%. Il vend.</p></div>
+      <div class="perd"><h3>BNB, octobre 2025</h3><p>173&nbsp;$ misés. Le marché s’effondre, son <button class="mot" type="button" popovertarget="mot-stop">stop</button> le sort à −25&nbsp;%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="acte orage" id="fonte" aria-labelledby="titre-fonte">
+  <div class="plan">
+    <div class="large ouvre-acte"><h2 id="titre-fonte">En 23&nbsp;mois, 57&nbsp;cryptos sur&nbsp;60 ont fondu.</h2>
+      <div class="pile"><p>Tu mets 10&nbsp;000&nbsp;$ sur les 60 plus échangées fin 2024&nbsp;: il t’en reste 2&nbsp;418&nbsp;$. Avec Nether, 11&nbsp;949&nbsp;$.</p>
+        <p><a class="lien" href="gains-et-pertes.html#resultats">Voir ses années, une par une</a></p></div></div>
+    <div class="plateau"></div>
+    <p class="large note">Rejoué sur les mêmes prix, de décembre 2024 à novembre 2026, frais compris. Ça ne dit rien des 23 prochains mois.</p>
+  </div>
+</section>
+
+<section class="acte orage" id="coupe" aria-labelledby="titre-coupe">
+  <div class="plan">
+    <div class="large">
+      <h2 id="titre-coupe">À&nbsp;−15&nbsp;%, il&nbsp;coupe&nbsp;tout.</h2>
+      <p>Il retient le plus haut que ton argent a atteint. 15&nbsp;% plus bas, il vend tout et il s’arrête. Il ne repart que si tu le lui demandes.</p>
+      <p>Dans un krach, il vend au prix qu’il trouve&nbsp;: tu peux perdre plus que 15&nbsp;%.</p>
+      <p class="agir"><a class="lien" href="sous-la-surface.html#freins">Voir ses autres freins</a> <button class="bougie petite" type="button" id="rallumer">Le rallumer</button></p>
+    </div>
+    <div class="plateau"></div>
+  </div>
+</section>
+
+<section class="acte soir" id="live" aria-labelledby="titre-live">
+  <div class="plan">
+    <div class="large ouvre-acte">
+      <h2 id="titre-live">Il trade devant&nbsp;toi.</h2>
+      <div class="pile"><p>Il tourne à l’écran et je commente tout, surtout quand il perd. Pose la question qui fâche, j’y réponds en premier. <span id="prochaine" class="chiffre"></span></p>
+        <p><a class="bougie" data-live href="live.html">Regarder en direct, gratuit</a></p></div>
+    </div>
+    <div class="plateau"></div>
+    <div class="large"><ul class="ordres" id="ordres">
+      <li data-mise="170"><b>BCH</b> <span><i>acheté </i>170&nbsp;$</span></li><li data-mise="140"><b>DOT</b> <span><i>acheté </i>140&nbsp;$</span></li>
+      <li data-mise="-134"><b>BTC</b> <span>134&nbsp;$<i> sur sa chute</i></span></li><li data-mise="-166"><b>BTC</b> <span>166&nbsp;$<i> sur sa chute</i></span></li><li data-mise="-160"><b>LINK</b> <span>160&nbsp;$<i> sur sa chute</i></span></li>
+      <li data-mise="-119"><b>PUMP</b> <span>119&nbsp;$<i> sur sa chute</i></span></li><li data-mise="-51"><b>PONS</b> <span>51&nbsp;$<i> sur sa chute</i></span></li>
+    </ul>
+    <p class="note">Ses décisions d’un soir, le 21&nbsp;décembre 2026, sur Binance, OKX et Hyperliquid.</p></div>
+  </div>
+</section>
+
+<section class="acte soir" id="acheter" aria-labelledby="titre-acheter">
+  <div class="plan">
+    <div class="large plateau"><p class="nom prix"><span data-prix>90&nbsp;$</span></p></div>
+    <div class="large promesse">
+      <div class="pile"><h2 id="titre-acheter"><span>Tu le paies une fois,</span> <span>il est à toi.</span></h2>
+        <p><span id="ancien" hidden>Au lieu de <s data-plein>90&nbsp;$</s>, pendant le live. </span>Sans abonnement, et remboursable 14&nbsp;jours.</p></div>
+      <div class="pile"><p><a class="bougie" id="payer" data-achat href="#recu">Acheter Nether, <span data-prix>90&nbsp;$</span></a></p>
+        <p data-code hidden></p>
+        <p class="petit">Tu paies en crypto, avec Apa. Garde la référence en haut à droite de sa page, elle commence par apa_. Une fois payé, <a href="livraison.html">reçois le bot ici</a>, sur ton compte Google. Il te faut un PC sous Windows. Trader peut te coûter tout ton capital.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="sous-leau soir" data-encre="blanche">
+<section id="recu" aria-labelledby="titre-pack">
+  <div class="large tete-scene"><h2 id="titre-pack">Ce que tu reçois pour&nbsp;<span data-prix>90&nbsp;$</span></h2>
+    <p>Un dossier à télécharger, environ 5&nbsp;Mo. Voici ce qu’il y a dedans.</p></div>
+  <div class="large win explorateur">
+    <p class="win-tete">nether</p>
+    <p class="win-adresse" aria-hidden="true">Ce PC <i></i> Disque local (C:) <i></i> nether</p>
+    <dl>
+      <div class="dossier"><dt>bot\</dt><dd>Le bot complet, en code Python que tu peux ouvrir et lire. Il est branché à Binance, OKX et Hyperliquid.</dd></div>
+      <div class="dossier"><dt>bot\page\</dt><dd>L’appli. Elle s’ouvre dans ton navigateur et te montre chaque position en direct.</dd></div>
+      <div class="dossier"><dt>research\</dt><dd>Le banc d’essai qui a produit les chiffres de cette page, pour tester tes propres réglages.</dd></div>
+      <div class="dossier"><dt>docs\</dt><dd>Ses échecs&nbsp;: 7 pistes d’amélioration ratées, et l’étude qui a recalé l’Agressif.</dd></div>
+      <div class="dossier"><dt>tests\</dt><dd>516&nbsp;tests automatiques, tous réussis le 25&nbsp;décembre 2026.</dd></div>
+      <div><dt>config.toml</dt><dd>Ses réglages. Tu y choisis Passif ou Standard, en changeant un mot.</dd></div>
+      <div><dt>trades.csv</dt><dd>Ses 5&nbsp;432&nbsp;trades de test, ligne par ligne, avec les pertes.</dd></div>
+      <div><dt>INSTALLATION.html</dt><dd>Le guide, une commande après l’autre. Il s’ouvre sans Internet.</dd></div>
+    </dl></div>
+</section>
+<section class="large lancer" aria-labelledby="titre-lancer">
+  <div class="pile"><h2 id="titre-lancer">Quatre commandes à&nbsp;copier, et&nbsp;il&nbsp;tourne</h2>
+    <p>Il te faut Windows et Python 3.13, gratuit. Lis le guide avant d’acheter, il est ouvert à tous&nbsp;: tu sauras si c’est à ta portée. Et si tu bloques, viens en direct, on le lance ensemble.</p>
+    <p><a class="lien" href="installation.html">Lire le guide d’installation</a></p></div>
+  <div class="pile"><div class="win nuitee"><p class="win-tete">Windows PowerShell</p>
+    <ol class="invite" id="invite">
+      <li><kbd>PS C:\nether&gt;</kbd> <code>py -V:3.13 -m venv .venv</code><small>10&nbsp;secondes</small></li>
+      <li><kbd>PS C:\nether&gt;</kbd> <code>.\.venv\Scripts\python -m pip install -r requirements.txt</code><small>1&nbsp;min 30</small></li>
+      <li><kbd>PS C:\nether&gt;</kbd> <code>.\.venv\Scripts\python -m bot run all</code><small>premiers trades en 4&nbsp;min</small></li>
+      <li><kbd>PS C:\nether&gt;</kbd> <code>.\.venv\Scripts\python -m bot app</code><small>l’appli s’ouvre</small></li>
+    </ol></div>
+    <p class="petit">Durées mesurées le 21&nbsp;décembre 2026 sur une installation neuve. Hyperliquid demande 9&nbsp;minutes au premier lancement.</p></div>
+</section>
+<section class="large savoir" aria-labelledby="titre-savoir">
+  <h2 id="titre-savoir">À savoir avant de&nbsp;payer</h2>
+  <div class="grille">
+    <div class="pile"><h3>Tu achètes l’outil, pas&nbsp;un&nbsp;gain</h3>
+      <p>Tu le regardes décider sur les prix du moment. Tu lis comment il fait. Tu changes un réglage, tu relances le banc d’essai et tu compares.</p>
+      <p>Exemple&nbsp;: avec 40&nbsp;cryptos au lieu de 60, son test final donne +11,3&nbsp;% au lieu de +19,5&nbsp;%. Tu peux chercher mieux, avec les mêmes données que moi.</p></div>
+    <div class="pile"><h3>En France, tu regardes, tu&nbsp;ne&nbsp;branches&nbsp;pas</h3>
+      <p>Y brancher ton propre argent est presque impossible aujourd’hui. Binance ferme ses comptes français le 31&nbsp;décembre 2026, le bot ne gère pas les contrats d’OKX Europe, et Hyperliquid n’a pas d’agrément européen.</p>
+      <p>Le regarder trader sur les vrais prix, sans argent ni compte, marche partout. Ailleurs, compte 5&nbsp;000&nbsp;$ au moins par plateforme, 10&nbsp;000&nbsp;$ en Passif.</p></div>
+    <div class="pile"><h3>Tu changes d’avis&nbsp;? Je te rends tout</h3>
+      <p>Tu as 14&nbsp;jours pour le dire. Trois cases à remplir, sans dire pourquoi. Tu reçois un accusé par e-mail, et ton argent revient en entier sous 14&nbsp;jours.</p>
+      <p>C’est la loi. Pour un fichier téléchargé, un vendeur a le droit de te demander d’y renoncer. Moi, je ne te le demande pas. Et si le bot ne correspond pas à ce que le site annonce, je le corrige ou je te rembourse.</p>
+      <p><a class="lien" href="remboursement.html">Voir comment se faire rembourser</a></p></div>
+    <div class="pile"><h3>Pas d’abonnement, tu le gardes</h3>
+      <p>3Commas, un robot qui se loue au mois, coûte 300&nbsp;$ pour six mois de formule Pro (relevé le 21&nbsp;décembre 2026). Nether, c’est 90&nbsp;$ une seule fois.</p>
+      <p>Rien ne passe par un serveur à moi. Il tourne sur ton PC.</p></div>
+  </div>
+</section>
+<section class="large questions" id="questions" aria-labelledby="titre-questions">
+  <div class="tete-scene"><h2 id="titre-questions">Questions</h2>
+    <p>La tienne n’y est pas&nbsp;? <a data-live href="live.html">Pose-la en direct</a>.</p></div>
+  <div class="grille">
+    <div>
+      <details><summary>Combien ça va me rapporter&nbsp;?</summary><p>Celui qui te donne un chiffre te ment. Rejoué sur les prix de ses 23 derniers mois de test, il fait +9,7&nbsp;% par an en moyenne&nbsp;: +0,6&nbsp;% en 2025, +18,8&nbsp;% en 2026. Sa pire année testée&nbsp;: −7,5&nbsp;%. C’est le Standard&nbsp;; le Passif fait la moitié, dans les deux sens.</p></details>
+      <details><summary>C’est une arnaque&nbsp;?</summary><p>Bonne question à poser à tous les robots de trading&nbsp;: l’AMF a alerté sur ceux qui promettent «&nbsp;5&nbsp;% à 15&nbsp;% par mois&nbsp;». Ici, tu vois ses pertes avant de payer, tu reçois tout son code, et je ne touche jamais à ton argent.</p></details>
+      <details><summary>S’il marche, pourquoi tu le vends&nbsp;?</summary><p>Je vends un bot et son code. Si j’avais la preuve qu’il gagne à tous les coups, tu ne me verrais plus ici.</p></details>
+      <details><summary>Je peux me faire rembourser&nbsp;?</summary><p>Oui, pendant 14&nbsp;jours, sans dire pourquoi. Tu <a href="remboursement.html">remplis trois cases</a>, tu reçois un accusé, et ton argent revient sous 14&nbsp;jours.</p></details>
+    </div>
+    <div>
+      <details><summary>Passif ou Standard&nbsp;?</summary><p>Les mêmes trades, mais en Passif chaque mise est deux fois plus petite. Regarde la pire baisse, pas le résultat&nbsp;: si celle du Standard te ferait tout couper, prends le Passif. <a href="sous-la-surface.html#profils">Les courbes des deux</a>.</p></details>
+      <details><summary>Je peux le suivre sur mon téléphone&nbsp;?</summary><p>Non, l’appli ne marche que sur PC. Elle s’ouvre dans le navigateur de celui qui fait tourner le bot, et elle n’envoie tes chiffres à personne. <a href="appli.html">Voir à quoi elle ressemble</a>.</p></details>
+      <details><summary>Il faut savoir coder&nbsp;?</summary><p>Pour le lancer, non&nbsp;: tu copies des commandes toutes prêtes. Pour le modifier, il faut connaître Python. Refaire ses tests demande 750&nbsp;Mo de téléchargement et 2,6&nbsp;Go sur ton disque.</p></details>
+      <details><summary>Il peut toucher à mon argent&nbsp;?</summary><p>Pas tant que tu ne l’as pas décidé. Au premier lancement, il ne demande ni clé ni compte. Pour le brancher à ton compte, tu tapes une phrase d’autorisation, à chaque lancement, et il refuse une clé qui permet les retraits.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<div id="mots">
+  <div popover id="mot-chute" class="definition"><b>Miser sur la chute</b>Il vend un contrat aujourd’hui et le rachète plus tard. S’il coûte moins cher à ce moment-là, la différence est un gain. S’il coûte plus cher, c’est une perte. Les traders disent «&nbsp;shorter&nbsp;».</div>
+  <div popover id="mot-stop" class="definition"><b>Le stop</b>L’ordre qui ferme la position quand la perte atteint un niveau fixé d’avance. Il est posé dès l’ouverture, et la perte ne dépend plus d’un coup de tête.</div>
+</div>
+<nav popover id="pages" class="pages" aria-label="Les pages du site">
+  <p><b class="grand">Nether</b> <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span> <button type="button" popovertarget="pages" popovertargetaction="hide">Fermer</button></p>
+  <a class="nuit" href="sous-la-surface.html"><b>Sa méthode</b><span>Comment il choisit, ce qu’il mise, quand il coupe</span></a>
+  <a class="midi clair" href="gains-et-pertes.html"><b>Gains et pertes</b><span>Ses résultats, année par année, trade par trade</span></a>
+  <a class="soir" href="live.html"><b>Le live</b><span>Le voir trader, et payer moins cher</span></a>
+  <a class="brume clair" href="appli.html"><b>L’appli</b><span>Ses positions et ses décisions, en direct sur ton PC</span></a>
+</nav>
+
+<footer class="pied"><div class="large">
+  <div class="pile">
+    <p>Les rendements affichés viennent de tests rejoués sur les prix passés, frais compris. Ils ne préjugent pas des résultats futurs. Les contrats perpétuels sont des produits à risque&nbsp;: tu peux perdre tout ton capital.</p>
+    <p>C’est un logiciel que tu fais tourner <span class="colle">toi-même.</span> Je ne gère l’argent de personne et je ne te dis pas quoi acheter. Situation des plateformes vérifiée le 21&nbsp;décembre 2026.</p>
+  </div>
+  <ul>
+    <li><a href="sous-la-surface.html">Sa méthode</a></li>
+    <li><a href="gains-et-pertes.html">Gains et pertes</a></li>
+    <li><a href="live.html">Le live</a></li>
+    <li><a href="appli.html">L’appli</a></li>
+    <li><a href="installation.html">Guide d’installation</a></li>
+    <li><a href="remboursement.html">Remboursement</a></li>
+    <li><a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a></li>
+    <li><a href="remboursement.html#formulaire">Renoncer au contrat ici</a></li>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="mentions-legales.html#vente">Conditions de vente</a></li>
+  </ul>
+</div></footer>
+
+<script src="reglages.js"></script>
+<script src="commun.js"></script>
+<script src="donnees.js"></script>
+<script src="mer.js"></script>
+<script src="scenes.js"></script>
+<script src="accueil.js"></script>
+</body>
+</html>

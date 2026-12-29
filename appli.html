@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’appli de Nether, chaque trade en direct sur ton PC</title>
+<meta name="description" content="Le graphique de chaque position, son prix d’achat, son stop et la raison du trade, en direct dans le navigateur de ton PC. L’appli est comprise avec Nether.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Regarde Nether trader, position par position, sur ton PC.">
+<meta name="theme-color" content="#d3d7d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230a222a' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M22 30h20v34H22z'/%3E%3Cpath fill='%23ff9a29' d='M33 3c1 7 8 11 8 19a9 9 0 0 1-18 0c0-8 7-11 10-19Z'/%3E%3Cpath fill='%23ffedb3' d='M32 14c.5 4 4 6 4 10a4 5 0 0 1-8 0c0-4 3-6 4-10Z'/%3E%3C/svg%3E">
+<link rel="preload" href="nether.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="parties.css">
+<script>{ const d = document.documentElement; d.className = "js" + (self.WebGL2RenderingContext ? " mer-ok" : ""); try { if (sessionStorage.ciel) { d.style.setProperty("--depart", sessionStorage.ciel); d.classList.add("arrive"); sessionStorage.removeItem("ciel"); } } catch {} addEventListener("pagereveal", e => e.viewTransition && d.classList.remove("arrive")); }</script>
+</head>
+<body class="soir">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="tete clair">
+  <nav class="menu" aria-label="Menu">
+    <a class="marque" href="index.html" aria-label="Nether, accueil">Nether</a>
+    <a class="page" href="sous-la-surface.html">Sa méthode</a>
+    <a class="page" href="gains-et-pertes.html">Gains et pertes</a>
+    <a class="page" href="live.html">Le live</a>
+    <a class="page" href="appli.html" aria-current="page">L’appli</a>
+    <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span>
+    <a class="bougie petite noire" data-achat href="index.html#acheter">Acheter, <span data-prix>90&nbsp;$</span></a>
+    <button class="ouvre" type="button" popovertarget="pages">Menu</button>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="brume clair" data-encre="noire" aria-labelledby="titre">
+  <div class="scene" id="moniteur">
+    <div class="large tete-scene"><h1 id="titre">Regarde-le trader par-&#8288;dessus son&nbsp;épaule</h1>
+      <div class="pile"><p>Chaque position a son graphique&nbsp;: le prix où il est entré, celui où il coupe, et pourquoi il l’a prise. Les prix bougent en direct.</p>
+        <p>L’appli est comprise dans les <span data-prix>90&nbsp;$</span>. Elle s’ouvre dans le navigateur de ton PC, sans compte à créer.</p></div></div>
+    <div class="plateau"><video class="vitre" id="trade" src="appli-trade.mp4" poster="appli-trade.webp" width="1536" height="864" preload="none" muted playsinline aria-label="L’appli rejoue son achat de PUMP&nbsp;: le graphique avance heure par heure depuis le 21&nbsp;décembre, et le gain change avec lui."></video></div>
+    <div class="large pied-scene"><p>Son achat de PUMP, le 21&nbsp;décembre, rejoué heure par heure. <small>Filmé dans l’appli le 25&nbsp;décembre 2026, avec les 10&nbsp;000&nbsp;$ fictifs du premier lancement.</small></p>
+      <p><button class="bougie noire petite" type="button" id="revoir" hidden>Revoir le trade</button></p></div>
+  </div>
+</section>
+
+<div class="corps brume clair" data-encre="noire">
+<section class="large partie" id="lire">
+  <h2>Comment lire l’écran</h2>
+  <p>Ces captures viennent de l’appli, le 25&nbsp;décembre 2026, sur Binance. À son premier lancement, chaque bot reçoit 10&nbsp;000&nbsp;$ fictifs et trade sur les vrais prix. Au bout de quatre jours, celui-ci en est à 9&nbsp;995,68&nbsp;$.</p>
+</section>
+<div class="large ecran">
+  <div class="cadre" id="cadre">
+    <img class="la" id="vue-direct" src="appli-direct.webp" width="2560" height="1440" loading="lazy" alt="L’écran principal&nbsp;: la liste de ses 41&nbsp;positions, le graphique de PUMP et le détail de la position.">
+    <img id="vue-graphiques" src="appli-graphiques.webp" width="2560" height="1440" loading="lazy" alt="Un petit graphique par position, avec son prix d’achat en pointillé et son gain.">
+    <img id="vue-journal" src="appli-journal.webp" width="2560" height="1440" loading="lazy" alt="Le journal&nbsp;: chaque entrée et chaque sortie, avec l’heure, le gain ou la perte et la raison.">
+    <img id="vue-classement" src="appli-classement.webp" width="2560" height="1440" loading="lazy" alt="Le classement des 60&nbsp;cryptos, de celles qu’il achète à celles contre lesquelles il mise.">
+    <i></i></div>
+  <ul class="lecture">
+    <li><button type="button" aria-pressed="false" data-vue="vue-direct" data-zone="0 0 281 330" data-pres="0 0 281 236"><b>Une ligne par position</b><span>Bougie blanche, il a acheté. Bougie noire, il mise sur la chute. Le point blanc glisse entre son stop, à gauche, et son objectif, à droite. Ici, ses achats gagnent 110,06&nbsp;$ et ses ventes perdent 27,38&nbsp;$.</span></button></li>
+    <li><button type="button" aria-pressed="false" data-vue="vue-direct" data-zone="282 2 742 446" data-pres="430 62 590 370"><b>Son prix d’achat, en blanc</b><span>PUMP, achetée le 21&nbsp;décembre. Quatre jours plus tard, elle est 19&nbsp;% au-dessus du trait. «&nbsp;Revoir le trade&nbsp;» te repasse ces quatre jours, heure par heure.</span></button></li>
+    <li><button type="button" aria-pressed="false" data-vue="vue-direct" data-zone="1030 311 246 146" data-pres="1030 311 246 146"><b>Pourquoi il l’a prise</b><span>PUMP était parmi les plus fortes hausses de sa liste. Il la revendra quand elle sortira des 24&nbsp;premières. Chaque position a ces deux phrases.</span></button></li>
+    <li><button type="button" aria-pressed="false" data-vue="vue-graphiques" data-zone="50 10 1180 706" data-pres="56 86 468 304"><b>Tous ses graphiques d’un coup</b><span>41&nbsp;positions ce soir-là, du plus gros gain à la plus grosse perte. Tu cliques sur l’une d’elles, elle s’ouvre en grand.</span></button></li>
+    <li><button type="button" aria-pressed="false" data-vue="vue-journal" data-zone="50 396 440 320" data-pres="104 399 330 256"><b>Ses pertes aussi</b><span>Chaque sortie est écrite avec ce qu’elle a donné, et pourquoi. Ce soir-là, ZEC lui coûte 29,30&nbsp;$ et XRP 16,33&nbsp;$. ICNT lui rapporte 16,05&nbsp;$.</span></button></li>
+    <li><button type="button" aria-pressed="false" data-vue="vue-classement" data-zone="50 160 720 366" data-pres="50 160 560 366"><b>Les 60&nbsp;cryptos, dans l’ordre</b><span>Il achète en haut, il mise contre le bas, il ne touche pas au milieu. Tu vois la place de chacune, et lesquelles il tient.</span></button></li>
+  </ul>
+</div>
+<section class="large partie aveux">
+  <h2>À savoir avant de&nbsp;l’ouvrir</h2>
+  <dl>
+    <div><dt>Elle reste sur ton PC</dt><dd>Une commande à copier, et elle s’ouvre dans le navigateur du PC où tourne le bot. Pas sur un téléphone, pas sur un autre ordinateur. Elle n’envoie tes chiffres à personne. <a href="installation.html#appli">Voir la commande</a></dd></div>
+    <div><dt>Elle s’arrête avec le bot</dt><dd>Quand il est éteint, aucun trade en cours, aucun chiffre qui bouge. Elle te dit depuis quand, te donne la ligne à taper, et repart toute seule quand tu le relances.</dd></div>
+    <div><dt>Elle peut te prévenir</dt><dd>Un bouton, et Windows t’affiche chaque décision du bot pendant que tu fais autre chose. Laisse juste la page ouverte.</dd></div>
+    <div><dt>Elle n’oublie rien</dt><dd>Chaque entrée, chaque sortie et le résultat de chaque jour y sont, depuis le premier. Un bouton sort tous ses trades pour Excel. Tu reviens après trois semaines&nbsp;? Elle commence par te dire ce qui s’est passé pendant ce temps.</dd></div>
+    <div><dt>Elle ne touche à rien</dt><dd>Elle lit, c’est tout. Aucun ordre ne part d’ici, aucune clé n’est demandée. Tu la fermes, il continue de trader.</dd></div>
+    <div><dt>Tu peux cacher les montants</dt><dd>Un bouton les remplace tous par des points. Tu montres ton écran, pas ton argent.</dd></div>
+  </dl>
+</section>
+</div>
+<div class="passage" style="--de: #aeb6b5; --vers: #0a222a" data-encre aria-hidden="true"></div>
+<a class="porte scene soir" id="porte" href="index.html#acheter" data-encre>
+  <span class="large"><b>Acheter Nether</b> <span>Une seule fois, sans abonnement</span></span>
+  <span class="plateau"><span class="nom prix"><span data-prix>90&nbsp;$</span></span></span>
+</a>
+</main>
+
+<nav popover id="pages" class="pages" aria-label="Les pages du site">
+  <p><b class="grand">Nether</b> <span class="reseaux"><a class="twitch" href="https://www.twitch.tv/frizzecycle" target="_blank" rel="noopener" aria-label="Twitch"></a><a class="discord" href="https://discord.gg/pp59rzhDX5" target="_blank" rel="noopener" aria-label="Discord"></a><a class="mail" href="mailto:nether.1support@gmail.com" aria-label="E-mail : nether.1support@gmail.com"></a></span> <button type="button" popovertarget="pages" popovertargetaction="hide">Fermer</button></p>
+  <a class="nuit" href="sous-la-surface.html"><b>Sa méthode</b><span>Comment il choisit, ce qu’il mise, quand il coupe</span></a>
+  <a class="midi clair" href="gains-et-pertes.html"><b>Gains et pertes</b><span>Ses résultats, année par année, trade par trade</span></a>
+  <a class="soir" href="live.html"><b>Le live</b><span>Le voir trader, et payer moins cher</span></a>
+  <a class="brume clair" href="appli.html" aria-current="page"><b>L’appli</b><span>Ses positions et ses décisions, en direct sur ton PC</span></a>
+</nav>
+
+<footer class="pied"><div class="large">
+  <div class="pile">
+    <p>Les rendements affichés viennent de tests rejoués sur les prix passés, frais compris. Ils ne préjugent pas des résultats futurs. Les contrats perpétuels sont des produits à risque&nbsp;: tu peux perdre tout ton capital.</p>
+    <p>C’est un logiciel que tu fais tourner <span class="colle">toi-même.</span> Je ne gère l’argent de personne et je ne te dis pas quoi acheter. Situation des plateformes vérifiée le 21&nbsp;décembre 2026.</p>
+  </div>
+  <ul>
+    <li><a href="sous-la-surface.html">Sa méthode</a></li>
+    <li><a href="gains-et-pertes.html">Gains et pertes</a></li>
+    <li><a href="live.html">Le live</a></li>
+    <li><a href="appli.html" aria-current="page">L’appli</a></li>
+    <li><a href="installation.html">Guide d’installation</a></li>
+    <li><a href="remboursement.html">Remboursement</a></li>
+    <li><a href="mailto:nether.1support@gmail.com">nether.1support@gmail.com</a></li>
+    <li><a href="remboursement.html#formulaire">Renoncer au contrat ici</a></li>
+    <li><a href="mentions-legales.html">Mentions légales</a></li>
+    <li><a href="mentions-legales.html#vente">Conditions de vente</a></li>
+  </ul>
+</div></footer>
+
+<script src="reglages.js"></script>
+<script src="commun.js"></script>
+<script src="mer.js"></script>
+<script src="scenes.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>
