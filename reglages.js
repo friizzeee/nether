@@ -2,7 +2,7 @@
 const REGLAGES = {
   prix: 90,          // en dollars. Écrit aussi dans les pages, pour qui les lit sans JavaScript : atelier_site/liens.py vérifie que c'est le même
   remise: 20,        // en %, pendant le live : le bouton de vente/remise_du_live s'en sert
-  achat: "",         // vente fermée : "" ; pour l’ouvrir, le lien Apa à 90 $ : "https://apa.app/pay/cmy7ru0y000d0ml01so7ugkru"
+  achat: "https://apa.app/pay/cmy7ru0y000d0ml01so7ugkru",  // lien de paiement Apa, 90 $ ; "" referme la vente
   livraison: "https://script.google.com/macros/s/AKfycbz-zRfFe3iujbjArYKCLY3mAH36seEhYrp4m2o3huPP8XUNH8MXcuwqOhA_aSvbj0qe/exec",  // script « Livraison Nether » du Drive nether.1support : il vérifie le paiement et ouvre le dossier
   live: "https://www.twitch.tv/frizzecycle",          // adresse de ta chaîne, par exemple "https://www.twitch.tv/..."
   retractation: "",  // adresse qui reçoit le formulaire de remboursement, obligatoire : annexe_du_plan.md, chapitre 3
